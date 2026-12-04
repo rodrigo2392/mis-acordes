@@ -18,6 +18,7 @@ tauri-plugin-dialog = "2"
 mis-acordes-core = { path = "../crates/core" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+anyhow = "1"
 
 [features]
 default = ["custom-protocol"]

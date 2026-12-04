@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "checks": [
+    "Guitarra por defecto y preferencia Piano conservada al recargar",
+    "Banco de 60 acordes: notas, bemoles, séptimas, bajo explícito, desconocidos y foco/Escape",
+    "Guía sincronizada, notas por mano, hover de piano y limpieza durante N",
+    "El teclado cambia de C a Fm durante reproducción real",
+    "Piano omite cejilla; Guitarra la recupera; TXT/ChordPro/PDF coinciden sin cambiar JSON ni práctica",
+    "Vista compacta sin desborde; sin errores JavaScript ni peticiones externas"
+  ],
+  "errors": [],
+  "external": [],
+  "output": "D:\\mis-acordes\\test-results\\piano-1796346521719",
+  "executable": "D:\\mis-acordes\\release\\win32-x64\\Mis Acordes.exe",
+  "dataDir": "D:\\mis-acordes\\.local\\piano-1796346521719"
+}

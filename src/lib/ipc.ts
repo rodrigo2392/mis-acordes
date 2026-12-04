@@ -1,5 +1,6 @@
 import { invoke, convertFileSrc, isTauri } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
+import type { UpdateStatus } from "./updates";
 import type {
   Bootstrap,
   SongDocument,
@@ -10,8 +11,32 @@ import type {
   TempoEstimate,
   StemName,
   StemTrack,
+  TabContent,
 } from "./types";
 export const api = {
+  checkUpdates: () => invoke<UpdateStatus>("check_app_updates"),
+  downloadUpdate: (automatic = false) => invoke<UpdateStatus>("download_app_update", { automatic }),
+  updateStatus: () => invoke<UpdateStatus>("get_update_status"),
+  updateProgress: (callback: (status: UpdateStatus) => void) => listen<UpdateStatus>("update-status", (event) => callback(event.payload)),
+  openUpdateFolder: () => invoke<void>("open_update_folder"),
+  generateTablature: (
+    id: string,
+    expectedRevision: number,
+    startMs?: number,
+    endMs?: number,
+  ) =>
+    invoke<Progress>("generate_tablature", {
+      id,
+      expectedRevision,
+      startMs: startMs ?? null,
+      endMs: endMs ?? null,
+    }),
+  saveTablature: (id: string, expectedRevision: number, content: TabContent) =>
+    invoke<SongDocument>("save_tablature", { id, expectedRevision, content }),
+  tablatureAudio: async (id: string) =>
+    convertFileSrc(await invoke<string>("get_tablature_audio", { id })),
+  exportTablature: (id: string, format: string, destination: string) =>
+    invoke<void>("export_tablature", { id, format, destination }),
   bootstrap: () => invoke<Bootstrap>("get_bootstrap"),
   importFile: (path: string) => invoke<SongDocument>("import_file", { path }),
   importYoutube: (url: string) =>
@@ -46,8 +71,8 @@ export const api = {
     const path = await invoke<string | null>("get_audio_path", { id });
     return path ? convertFileSrc(path) : null;
   },
-  export: (id: string, format: string, destination: string) =>
-    invoke<void>("export_song", { id, format, destination }),
+  export: (id: string, format: string, destination: string, instrument: "guitar" | "piano" = "guitar") =>
+    invoke<void>("export_song", { id, format, destination, piano: instrument === "piano" }),
   revisions: (id: string) => invoke<number[]>("get_revisions", { id }),
   revision: (id: string, revision: number) =>
     invoke<SongDocument>("get_revision", { id, revision }),

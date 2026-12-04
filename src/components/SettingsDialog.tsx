@@ -3,14 +3,17 @@ import { open } from "@tauri-apps/plugin-dialog";
 import { Check, FolderOpen, Info, LoaderCircle, Save, X } from "lucide-react";
 import { api } from "../lib/ipc";
 import type { Diagnostics, Settings } from "../lib/types";
+import type { UpdatesControl } from "./useUpdates";
 
 export function SettingsDialog({
+  updates,
   settings,
   diagnostics,
   onClose,
   onChanged,
   notify,
 }: {
+  updates: UpdatesControl;
   settings: Settings;
   diagnostics: Diagnostics;
   onClose: () => void;
@@ -115,9 +118,86 @@ export function SettingsDialog({
               Sin conexión
             </label>
             <p className="setting-note">
-              Deshabilita las descargas de YouTube. El análisis siempre es
-              local.
+              Deshabilita las descargas de YouTube y las actualizaciones. El
+              análisis siempre es local.
             </p>
+          </section>
+          <section className="setting-section">
+            <h3>Actualizaciones</h3>
+            <p className="setting-note">
+              Versión instalada: {updates.status?.current_version ?? "…"}. Se
+              buscan versiones nuevas al abrir y cada seis horas, con conexión
+              habilitada.
+            </p>
+            <label className="check-label">
+              <input
+                type="checkbox"
+                checked={draft.auto_download_updates ?? true}
+                onChange={(event) =>
+                  setDraft({
+                    ...draft,
+                    auto_download_updates: event.target.checked,
+                  })
+                }
+              />
+              Descargar actualizaciones automáticamente
+            </label>
+            <p className="setting-note">
+              Desde GitHub, en segundo plano. Guarda los ajustes para aplicar
+              esta preferencia.
+            </p>
+            <p className="setting-note" role="status">
+              {draft.offline
+                ? "Desactiva «Sin conexión» y guarda para buscar actualizaciones."
+                : (updates.status?.error ??
+                  (updates.status?.phase === "checking"
+                    ? "Buscando actualizaciones…"
+                    : updates.status?.phase === "downloading"
+                      ? "Descargando actualización…"
+                      : updates.status?.phase === "ready"
+                        ? `Versión ${updates.status.release?.version} descargada. Cierra la aplicación y extrae el paquete para actualizar.`
+                        : updates.status?.release
+                          ? `Versión ${updates.status.release.version} disponible.`
+                          : ""))}
+            </p>
+            <div className="update-settings-actions">
+              <button
+                className="button"
+                disabled={
+                  busy ||
+                  draft.offline ||
+                  settings.offline ||
+                  ["checking", "downloading"].includes(
+                    updates.status?.phase ?? "",
+                  )
+                }
+                onClick={() => void updates.check(true)}
+              >
+                Buscar actualizaciones
+              </button>
+              {updates.status?.release && updates.status.phase !== "ready" && (
+                <button
+                  className="button"
+                  disabled={
+                    busy ||
+                    draft.offline ||
+                    settings.offline ||
+                    ["checking", "downloading"].includes(updates.status.phase)
+                  }
+                  onClick={() => void updates.download()}
+                >
+                  Descargar actualización
+                </button>
+              )}
+              {updates.status?.phase === "ready" && (
+                <button
+                  className="button"
+                  onClick={() => void updates.openFolder()}
+                >
+                  Abrir carpeta de descarga
+                </button>
+              )}
+            </div>
           </section>
           <section className="setting-section">
             <label className="check-label">
@@ -239,6 +319,59 @@ export function SettingsDialog({
                   </span>
                 )}
               </label>
+            </div>
+          </section>
+          <section className="setting-section">
+            <h3>Tablaturas · experimental</h3>
+            <p className="setting-note">
+              Detección de solos y notas por CPU. El análisis usa modelos
+              locales y no descarga archivos.
+            </p>
+            <div className="model-status">
+              <span
+                className={`tool-dot ${diagnostics.tablature?.available ? "available" : ""}`}
+              >
+                {diagnostics.tablature?.available ? (
+                  <Check size={18} />
+                ) : (
+                  <Info size={18} />
+                )}
+              </span>
+              <div>
+                <strong>
+                  {diagnostics.tablature?.available
+                    ? "Motor local listo"
+                    : "Falta el motor de tablaturas"}
+                </strong>
+                <small>
+                  {draft.tablature_path ||
+                    "Selecciona la carpeta preparada del motor"}
+                </small>
+              </div>
+              <button
+                className="button"
+                disabled={busy}
+                onClick={() =>
+                  void (async () => {
+                    try {
+                      const path = await open({
+                        title: "Carpeta del motor local de tablaturas",
+                        directory: true,
+                        multiple: false,
+                      });
+                      if (path && !Array.isArray(path))
+                        setDraft((current) => ({
+                          ...current,
+                          tablature_path: path,
+                        }));
+                    } catch (e) {
+                      notify(String(e), true);
+                    }
+                  })()
+                }
+              >
+                <FolderOpen size={18} /> Elegir carpeta
+              </button>
             </div>
           </section>
           <details className="setting-section advanced-settings">

@@ -12,7 +12,7 @@ static CHORD: LazyLock<Regex> = LazyLock::new(|| {
         r"(?:(?:add|omit|no|[#b♯♭])(?:13|11|[245679])|sus[24]?|alt|\([#b♯♭0-9,+-]+\))*"
     );
     Regex::new(&format!(
-        r"(?i)^{note}[ \t]*:?[ \t]*({suffix})(?:/{note})?$"
+        r"(?i)^{note}[ \t]*:?[ \t]*({suffix})(?:[ \t]*/[ \t]*{note})?$"
     ))
     .unwrap()
 });

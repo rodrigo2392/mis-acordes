@@ -44,6 +44,7 @@ mod transcription_thread_tests {
 #[serde(default)]
 pub struct Settings {
     pub offline: bool,
+    pub auto_download_updates: bool,
     pub language: String,
     pub model_path: String,
     pub ffmpeg_path: String,
@@ -53,6 +54,7 @@ pub struct Settings {
     pub deno_path: String,
     pub separate_sources: bool,
     pub separator_path: String,
+    pub tablature_path: String,
     pub threads: usize,
 }
 
@@ -60,6 +62,7 @@ impl Default for Settings {
     fn default() -> Self {
         Self {
             offline: true,
+            auto_download_updates: true,
             language: "es".into(),
             model_path: String::new(),
             ffmpeg_path: String::new(),
@@ -69,6 +72,7 @@ impl Default for Settings {
             deno_path: String::new(),
             separate_sources: false,
             separator_path: String::new(),
+            tablature_path: String::new(),
             threads: effective_transcription_threads(8),
         }
     }
@@ -137,6 +141,10 @@ pub struct SongDocument {
     pub practice: PracticeSettings,
     #[serde(default)]
     pub practice_revision: u64,
+    #[serde(default)]
+    pub tablature: Option<crate::tablature::TabDocument>,
+    #[serde(default)]
+    pub tablature_revision: u64,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -213,6 +221,7 @@ pub struct Diagnostics {
     pub tools: Vec<ToolStatus>,
     pub model: ToolStatus,
     pub separation: ToolStatus,
+    pub tablature: ToolStatus,
     pub data_dir: String,
     pub recovery_notice: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

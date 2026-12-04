@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "Banco local disponible sin canciones; 60 acordes y foco inicial"
+    },
+    {
+      "name": "Búsqueda por cifrado, español, bemoles, Unicode y distinción M7/m7"
+    },
+    {
+      "name": "Variantes, número del traste y reinicio de posición al cambiar búsqueda"
+    },
+    {
+      "name": "Símbolos no admitidos sin digitación inventada y filtro por tipo"
+    },
+    {
+      "name": "Foco contenido en el diálogo; Escape restaura el control original"
+    },
+    {
+      "name": "Canción: correcciones manuales, aliases únicos, acorde actual y apertura de su ficha"
+    },
+    {
+      "name": "1024×768: letra visible, fila plegable y diálogo dentro de la ventana",
+      "detail": {
+        "viewport": 1024,
+        "scroll": 1024,
+        "sheet": 178.40000915527344
+      }
+    },
+    {
+      "name": "Diagramas con teclado y Escape conservan el foco; cambios de hover y bemoles funcionan sin inventar digitación para C/E"
+    },
+    {
+      "name": "El diagrama del reproductor cambia con el acorde, su clic abre el banco y la secuencia también tiene hover sin modificar datos"
+    },
+    {
+      "name": "Los instrumentales muestran diagrama y mantienen el salto al audio; editar o salir de la canción retira la vista flotante"
+    },
+    {
+      "name": "Sin errores JavaScript ni solicitudes externas"
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "output": "D:\\mis-acordes\\test-results\\chord-bank-1796346660425",
+  "executable": "D:\\mis-acordes\\release\\win32-x64\\Mis Acordes.exe",
+  "dataDir": "D:\\mis-acordes\\.local\\chord-bank-1796346660425"
+}

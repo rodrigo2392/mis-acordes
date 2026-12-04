@@ -1,0 +1,136 @@
+.tablature-panel {
+  padding: 14px 0;
+  min-width: 0;
+}
+.tab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0;
+}
+.tab-controls label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.tablature-panel .tab-export {
+  width: 90px;
+  flex: 0 0 90px;
+}
+.tab-empty {
+  padding: 20px 0;
+  color: var(--muted);
+}
+.tab-sheet {
+  overflow: auto;
+  border: 1px solid var(--border, #ccd5e0);
+  background: var(--surface, #fff);
+  max-width: 100%;
+  max-height: 340px;
+  position: relative;
+}
+.tab-grid {
+  display: grid;
+  grid-template-rows: 28px repeat(6, 38px);
+  width: max-content;
+  position: relative;
+  min-width: 100%;
+}
+.tab-string-label {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--surface, #fff);
+  font:
+    20px/38px "IBM Plex Mono",
+    monospace;
+  text-align: center;
+  border-right: 1px solid #c7d1dc;
+}
+.tab-note-column {
+  display: grid;
+  grid-template-rows: 28px repeat(6, 38px);
+  min-width: 0;
+}
+.tab-time {
+  font:
+    11px/28px "IBM Plex Mono",
+    monospace;
+  text-align: center;
+  color: #475569;
+}
+.tab-wire {
+  height: 38px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tab-wire:before {
+  content: "";
+  height: 1px;
+  background: #a9b6c8;
+  position: absolute;
+  inset: 50% 0 auto;
+}
+.tab-wire button {
+  position: relative;
+  border: 0;
+  background: #f3f4f6;
+  color: #142233;
+  border-radius: 3px;
+  font:
+    20px "IBM Plex Mono",
+    monospace;
+  min-width: 34px;
+  min-height: 30px;
+  padding: 2px 4px;
+  cursor: pointer;
+}
+.tab-wire button.current-note {
+  background: #0757a6;
+  color: #fff;
+  font-weight: 600;
+}
+.tab-wire button.selected-note {
+  outline: 2px solid #aa6c07;
+  outline-offset: 2px;
+}
+.tab-wire button:focus-visible,
+.tab-sheet:focus-visible {
+  outline: 3px solid #975e00;
+  outline-offset: 2px;
+}
+.tab-note-editor {
+  display: flex;
+  gap: 12px;
+  align-items: end;
+  flex-wrap: wrap;
+  margin: 14px 0;
+  border: 1px solid #c7d1dc;
+  padding: 12px;
+}
+.tab-note-editor label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.tab-note-editor input {
+  width: 110px;
+}
+.tab-region-edit {
+  max-width: 100%;
+}
+.tab-region-edit summary {
+  cursor: pointer;
+}
+.tab-region-edit input {
+  width: 110px;
+}
+.tablature-panel .field-error {
+  font-size: 16px;
+}
+.tab-note-editor legend {
+  padding: 0 5px;
+}

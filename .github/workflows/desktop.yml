@@ -148,9 +148,11 @@ jobs:
           $checksums = Get-ChildItem 'artifacts/SHA256SUMS-*.txt' | Sort-Object Name | Get-Content
           $checksums | Set-Content -Encoding utf8 'artifacts/SHA256SUMS.txt'
           $assets = Get-ChildItem artifacts -File | Where-Object { $_.Extension -in '.zip', '.gz' -or $_.Name -eq 'SHA256SUMS.txt' } | ForEach-Object FullName
+          $releaseNotes = Join-Path 'docs/releases' "$env:RELEASE_TAG.md"
+          if (-not (Test-Path -LiteralPath $releaseNotes -PathType Leaf)) { throw "Missing release notes: $releaseNotes" }
           gh release view $env:RELEASE_TAG *> $null
           if ($LASTEXITCODE -eq 0) {
             gh release upload $env:RELEASE_TAG @assets --clobber
           } else {
-            gh release create $env:RELEASE_TAG @assets --verify-tag --title "Mis Acordes $env:RELEASE_TAG" --notes-file 'docs/releases/v0.1.0.md'
+            gh release create $env:RELEASE_TAG @assets --verify-tag --title "Mis Acordes $env:RELEASE_TAG" --notes-file $releaseNotes
           }

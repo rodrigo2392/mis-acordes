@@ -1,9 +1,10 @@
 {
   "name": "mis-acordes",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
+    "tablature:prepare": "node scripts/prepare-tablature.mjs",
     "dev": "vite --host 127.0.0.1 --port 1420 --strictPort",
     "build": "tsc -b && vite build",
     "test": "vitest run",

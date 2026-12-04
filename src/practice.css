@@ -1,3 +1,41 @@
+.practice-area {
+  flex: 0 0 auto;
+  min-width: 0;
+}
+
+.transpose-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.transpose-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+}
+
+.transpose-stepper output {
+  min-width: 108px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.transpose-bar .practice-save {
+  margin: 0 0 0 auto;
+}
+
+.transpose-bar .field-error {
+  flex-basis: 100%;
+  overflow-wrap: anywhere;
+}
+
 .practice-tools {
   flex: 0 0 auto;
   min-width: 0;

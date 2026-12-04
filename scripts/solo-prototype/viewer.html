@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revisar tablatura · Mis Acordes</title>
+<style>
+[hidden]{display:none!important}
+.tab>.string-label{position:sticky;left:0;z-index:2;background:#fff;border-right:1px solid #c7d1dc}
+:root{color-scheme:light;--blue:#0757a6;--ink:#172737;--line:#c7d1dc;--paper:#f6f4ed}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:17px/1.5 "Segoe UI",sans-serif}main{max-width:1300px;margin:auto;padding:24px}h1{font-size:26px;margin:0 0 5px}h2{font-size:20px;margin:24px 0 10px}p{margin:8px 0}.tag{font:14px ui-monospace,Consolas,monospace;color:#745e13}button,select,a{font:inherit}button,select{padding:7px 12px;border:1px solid #8b9caf;border-radius:4px;background:white;color:var(--ink)}button{cursor:pointer}button:hover,a:hover{color:var(--blue)}button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ba7013;outline-offset:3px}a{color:var(--blue)}.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:15px 0}audio{width:min(520px,100%)}.scroll{overflow:auto;border:1px solid var(--line);background:#fff}.tab{display:grid;grid-template-rows:28px repeat(6,36px);grid-auto-flow:column;grid-auto-columns:48px;min-width:max-content;padding:14px 10px;font:20px/36px ui-monospace,Consolas,monospace}.tab>div{width:48px;text-align:center}.tab>.wire{border-bottom:1px solid #b3bcc5;height:20px}.tab>.time{font-size:10px;line-height:20px}.tab>button{padding:0;width:48px;height:30px;margin-top:4px;background:var(--paper);font:20px ui-monospace,Consolas,monospace;border:0;position:relative;top:-19px}.tab>.active{background:var(--blue);color:#fff}.tab>.selected{outline:2px solid #b2780c}.timeline{height:68px;width:100%;background:#fff;border:1px solid var(--line);display:block;touch-action:manipulation}.muted{color:#4b5c6a}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;background:white}th,td{padding:7px 10px;text-align:left;border-bottom:1px solid #dce2e8}.table-wrap{max-height:350px;overflow:auto}thead{position:sticky;top:0;background:#e9eef3}.review{padding:12px 0;display:flex;gap:12px;align-items:center;flex-wrap:wrap}#status{min-height:26px}footer{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}details summary{cursor:pointer}.empty{padding:25px;font-size:18px}input[type=range]{width:180px}@media(max-width:700px){main{padding:16px}.tag{font-size:12px}}
+</style>
+<main>
+<div class="tag">MIS ACORDES / PROTOTIPO EXPERIMENTAL</div><h1 id="title"></h1>
+<p class="muted" id="summary"></p>
+<div class="controls"><audio id="player" controls preload="metadata"></audio><label>Escuchar <select id="track"><option value="source">Mezcla original</option><option value="guitar">Guitarra del tramo</option></select></label><label>Velocidad <select id="speed"><option>1</option><option>0.75</option><option>0.5</option></select></label><output id="clock">0:00.00</output></div>
+<svg class="timeline" id="timeline" viewBox="0 0 1000 68" role="img" aria-label="Probabilidad de solo en la canción"></svg>
+<p class="muted" style="font-size:14px">Azul: posibles solos; línea: score del detector, sin calibrar. Haz clic para buscar en el audio.</p>
+<div class="controls" id="regions"></div>
+<h2>Tablatura de revisión</h2><div class="scroll" id="sheet"><div class="tab" id="tab"></div></div>
+<div class="review"><strong id="selection">Selecciona una nota para cambiar su posición.</strong><label>Cuerda y traste <select id="position" disabled aria-label="Cuerda y traste de la nota seleccionada"></select></label><button id="export">Descargar correcciones JSON</button><label><input type="checkbox" id="follow" checked> Seguir reproducción</label></div>
+<div class="review" id="edit" hidden><label>Nota MIDI <input id="pitch" type="number" min="40" max="86" step="1" style="width:75px;font:inherit"></label><label>Inicio (s) <input id="start" type="number" min="0" step="0.01" style="width:100px;font:inherit"></label><label>Final (s) <input id="end" type="number" min="0" step="0.01" style="width:100px;font:inherit"></label><button id="apply">Aplicar cambio</button></div>
+<div id="status" role="status" aria-live="polite"></div>
+<details><summary>Notas, tiempos y digitación estimada</summary><div class="table-wrap"><table><thead><tr><th>Inicio</th><th>Duración</th><th>Nota</th><th>Cuerda</th><th>Traste</th></tr></thead><tbody id="notes"></tbody></table></div></details>
+<footer><p><a href="tablature.txt" download>TXT del análisis</a> · <a href="tablature.mid" download>MIDI del análisis</a> · <a href="result.json" download>Resultado original JSON</a></p><p>Notas y límites aproximados. Afinación estándar. La posición propuesta puede diferir de la grabación. Los cambios se guardan al descargar el JSON.</p></footer>
+</main>
+<script>
+const result = /*RESULT_JSON*/;
+const $=id=>document.getElementById(id), player=$('player');
+const notes=structuredClone(result.notes), tuning=[64,59,55,50,45,40];
+let selected=-1, active=-1;
+const fmt=ms=>`${Math.floor(ms/60000)}:${(ms/1000%60).toFixed(2).padStart(5,'0')}`;
+const noteName=m=>['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'][m%12]+(Math.floor(m/12)-1);
+$('title').textContent=result.title||result.source;
+$('summary').textContent=`${result.detected_regions.length} posibles solos · ${notes.length} notas en la tablatura · ${result.range_source==='automatic_detection'?'Tramos elegidos automáticamente':'Tramo manual de validación; detección automática mostrada en azul'}`;
+player.src=result.audio.source;
+if(!result.audio.guitar)$('track').querySelector('[value="guitar"]').disabled=true;
+$('track').onchange=()=>{let t=player.currentTime,playing=!player.paused;player.src=result.audio[$('track').value];player.addEventListener('loadedmetadata',()=>{player.currentTime=t;if(playing)player.play().catch(()=>{});},{once:true});};
+$('speed').onchange=()=>player.playbackRate=Number($('speed').value);
+function seek(ms){player.currentTime=ms/1000;tick();}
+function render(){
+ const tab=$('tab');tab.replaceChildren();
+ for(const text of ['s','e','B','G','D','A','E']){const cell=document.createElement('div');cell.className='string-label';cell.textContent=text;tab.append(cell);}
+ if(!notes.length){$('sheet').classList.add('empty');$('sheet').textContent='No hay notas generadas: no se detectó un solo o esta ejecución solo evaluó la detección.';return;}
+ notes.forEach((n,i)=>{
+  let time=document.createElement('div');time.className='time';time.textContent=(n.start_ms/1000).toFixed(2);tab.append(time);
+  for(let s=1;s<=6;s++){
+   let cell=document.createElement(n.string===s?'button':'div');
+   if(n.string===s){cell.textContent=n.fret;cell.dataset.note=i;cell.title=`${fmt(n.start_ms)} · ${noteName(n.midi)} · cuerda ${s}, traste ${n.fret}`;cell.setAttribute('aria-label',cell.title);cell.onclick=()=>select(i,true);}
+   else cell.className='wire';
+   tab.append(cell);
+  }
+ });
+ $('notes').replaceChildren(...notes.map(n=>{let row=document.createElement('tr');for(const value of [fmt(n.start_ms),`${n.end_ms-n.start_ms} ms`,noteName(n.midi),n.string??'Fuera de rango',n.fret??'—']){let td=document.createElement('td');td.textContent=value;row.append(td);}return row;}));
+ active=-1;tick();
+}
+function select(i,jump){
+ selected=i;let n=notes[i];$('selection').textContent=`${noteName(n.midi)} a ${fmt(n.start_ms)}`;
+ $('edit').hidden=false;$('pitch').value=n.midi;$('start').value=(n.start_ms/1000).toFixed(3);$('end').value=(n.end_ms/1000).toFixed(3);
+ let options=[];tuning.forEach((base,s)=>{let fret=n.midi-base;if(fret>=0&&fret<=22){let o=document.createElement('option');o.value=`${s+1},${fret}`;o.textContent=`${s+1} · traste ${fret}`;o.selected=n.string===s+1;options.push(o);}});
+ $('position').replaceChildren(...options);$('position').disabled=!options.length;
+ document.querySelectorAll('[data-note]').forEach(b=>b.classList.toggle('selected',Number(b.dataset.note)===i));if(jump)seek(n.start_ms);
+}
+$('position').onchange=()=>{let [string,fret]=$('position').value.split(',').map(Number);Object.assign(notes[selected],{string,fret,manually_edited:true});render();select(selected,false);$('status').textContent='Posición cambiada. Descarga el JSON para conservarla.';};
+$('apply').onclick=()=>{
+ if(selected<0)return;let midi=Number($('pitch').value),start_ms=Math.round(Number($('start').value)*1000),end_ms=Math.round(Number($('end').value)*1000);
+ if(!Number.isInteger(midi)||midi<40||midi>86||!Number.isFinite(start_ms)||!Number.isFinite(end_ms)||start_ms<0||end_ms<=start_ms||end_ms>result.duration_ms||(selected>0&&start_ms<notes[selected-1].start_ms)||(selected+1<notes.length&&start_ms>notes[selected+1].start_ms)){$('status').textContent='Revisa la nota y sus tiempos; el inicio debe conservar el orden de las notas.';return;}
+ let n=notes[selected],changed=midi!==n.midi,timesChanged=start_ms!==n.start_ms||end_ms!==n.end_ms;Object.assign(n,{midi,start_ms,end_ms,manually_edited:true});
+ if(changed){let s=tuning.findIndex(base=>midi-base>=0&&midi-base<=22);n.string=s+1;n.fret=midi-tuning[s];n.pitch_bend_bins=[];}
+ if(timesChanged)n.pitch_bend_bins=[];
+ render();select(selected,false);$('status').textContent='Nota corregida. Descarga el JSON para conservarla.';
+};
+$('export').onclick=()=>{let data={...result,notes,edited_at:new Date().toISOString()};let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='tablature-edited.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);$('status').textContent='Correcciones descargadas.';};
+function tick(){
+ let ms=player.currentTime*1000;$('clock').textContent=fmt(ms);
+ let i=notes.findIndex(n=>n.start_ms<=ms&&ms<n.end_ms);
+ if(i!==active){active=i;document.querySelectorAll('[data-note]').forEach(b=>b.classList.toggle('active',Number(b.dataset.note)===i));let el=document.querySelector(`[data-note="${i}"]`);if(el&&$('follow').checked){let box=$('sheet'),left=el.offsetLeft-$('tab').offsetLeft;if(left<box.scrollLeft||left>box.scrollLeft+box.clientWidth-100)box.scrollLeft=Math.max(0,left-100);}}
+ let cursor=$('cursor');if(cursor)cursor.setAttribute('x1',ms/result.duration_ms*1000),cursor.setAttribute('x2',ms/result.duration_ms*1000);
+}
+function timeline(){
+ const svg=$('timeline'),ns='http://www.w3.org/2000/svg';
+ function add(type,attrs){let el=document.createElementNS(ns,type);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));svg.append(el);return el;}
+ result.detected_regions.forEach(r=>add('rect',{x:r.start_ms/result.duration_ms*1000,y:0,width:(r.end_ms-r.start_ms)/result.duration_ms*1000,height:68,fill:'#cce1f7'}));
+ add('polyline',{points:result.windows.map(w=>`${(w.start_ms+w.end_ms)/2/result.duration_ms*1000},${60-w.probability*52}`).join(' '),fill:'none',stroke:'#0757a6','stroke-width':2});
+ add('line',{id:'cursor',x1:0,y1:0,x2:0,y2:68,stroke:'#b35a0e','stroke-width':2});
+ svg.onclick=e=>seek((e.clientX-svg.getBoundingClientRect().left)/svg.getBoundingClientRect().width*result.duration_ms);
+ result.detected_regions.forEach((r,i)=>{let b=document.createElement('button');b.textContent=`Solo ${i+1} · ${fmt(r.start_ms)}–${fmt(r.end_ms)}`;b.onclick=()=>seek(r.start_ms);$('regions').append(b);});
+}
+$('sheet').addEventListener('wheel',()=>{$('follow').checked=false;},{passive:true});
+player.addEventListener('timeupdate',tick);player.addEventListener('seeked',tick);
+render();timeline();
+</script>
+</html>

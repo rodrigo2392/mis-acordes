@@ -1,0 +1,21 @@
+# Actualizaciones desde GitHub
+
+La aplicación consulta `rodrigo2392/mis-acordes/releases/latest` al iniciar y cada seis horas mientras tiene conexión habilitada. Compara versiones SemVer, excluye borradores y versiones preliminares y selecciona el archivo exacto de su plataforma y arquitectura. La versión instalada procede de Cargo/Tauri, no del nombre del archivo.
+
+Un banner anuncia la versión nueva y muestra la descarga automática en segundo plano, su progreso, errores recuperables y el archivo listo. Ajustes permite desactivar la descarga automática, buscar manualmente y descargar a petición. «Sin conexión» bloquea consultas y descargas, incluso desde IPC, y detiene una transferencia en curso.
+
+Rust realiza las peticiones HTTPS al repositorio fijo y sigue únicamente redirecciones de GitHub. Comprueba tamaño y SHA-256 publicado por GitHub antes de conservar el archivo en `updates/` dentro de los datos de la aplicación. No acepta URLs ni rutas de destino desde el frontend. Descargas incompletas se descartan; un archivo ya verificado puede reutilizarse después de reiniciar.
+
+Los paquetes públicos actuales son portables. «Abrir carpeta» muestra el archivo descargado y el banner indica cerrar Mis Acordes y extraerlo para actualizar. No instala ni reinicia durante la edición o el análisis. No requiere tokens ni envía canciones a GitHub. La release pública actual (0.1.0) no puede adquirir este código sin instalar una compilación que lo incluya.
+
+Para publicar una versión nueva, mantener sincronizados `Cargo.toml` (workspace), `Cargo.lock`, `package.json`, `package-lock.json`, `src-tauri/tauri.conf.json` y el tag `vX.Y.Z`, reconstruir la release integrada y publicar los paquetes existentes con sus nombres estables. GitHub aporta el campo `digest` SHA-256. No se necesita un servidor de actualizaciones ni un manifiesto adicional.
+
+La cancelación se consulta también mientras se esperan cabeceras o un cuerpo HTTP detenido (cada 200 ms), además de durante escritura/verificación. Un contador monotónico evita que una respuesta IPC antigua sustituya un estado más reciente. Un cambio de preferencia durante una consulta se aplica al resolverla. Temporales huérfanos de más de 24 horas se limpian al iniciar; los recientes pueden pertenecer a otra instancia.
+
+La implementación conserva los cambios de afinador y tablaturas. Después de la validación inicial en desarrollo, el usuario autorizó actualizar la misma release con todos los cambios integrados: `release/win32-x64/Mis Acordes.exe`. Verificación: selección/versiones/paquetes, integridad y cancelación en Rust; política de descarga e interfaz en TypeScript y recorrido nativo Windows con backend simulado de GitHub, además de las regresiones principal, banco, práctica, afinador y tablaturas sobre la release y sus recursos empaquetados.
+
+Referencias: [API de releases](https://docs.github.com/en/rest/releases/releases), [digest de assets](https://docs.github.com/en/rest/releases/assets). El updater oficial de Tauri exige instaladores/artefactos firmados diferentes de estos paquetes portables; esta función descarga los paquetes existentes.
+
+Comprobaciones reproducibles: `npm test`, `npm run test:packaging`, `cargo test --workspace --locked`, `cargo test -p mis-acordes-core --lib updates::tests::real_github_package_download_and_verified_cache --locked -- --ignored --nocapture` (descarga el ZIP público completo), `node scripts/verify-updates.mjs`. Los scripts nativos aceptan `MIS_ACORDES_TEST_EXECUTABLE` para verificar desarrollo sin reemplazar la release.
+
+Evidencia inicial de desarrollo: `docs/verification/updates-development.json`. Pasaron 162 pruebas frontend, 79 Rust (13 omitidas por defecto), 17 de empaquetado y la descarga real de 518091605 bytes con SHA-256 comprobado y reutilización de caché. En desarrollo: ocho comprobaciones de actualizaciones, 35 principal y once del banco. Capturas del banner revisadas a tamaño normal y 980 px. Revisión independiente aprobada tras corregir cancelación de sockets detenidos y preferencias que cambian durante la consulta. La entrega posterior integrada se registra en `docs/verification/integrated-release.json` y `docs/verification/updates-release-windows.json`.

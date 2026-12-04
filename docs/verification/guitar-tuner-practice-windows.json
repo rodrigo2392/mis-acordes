@@ -1,0 +1,108 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "Panel plegado por defecto y una sola pestaña visible con navegación por teclado",
+      "detail": "completed"
+    },
+    {
+      "name": "Bucle A–B real a 1.25×, mínimo de 500 ms y reinicio EOF sin RAF ni timeupdate"
+    },
+    {
+      "name": "Transposición y cejilla cambian guía y diagrama con editor y JSON originales"
+    },
+    {
+      "name": "Exportar exige guardado explícito"
+    },
+    {
+      "name": "Estimación BPM 120, pulso manual, rejilla 3/4 y Web Audio sincronizado al seek, velocidad y pausa",
+      "detail": {
+        "estimated": 119.7,
+        "estimateOffset": 0.12,
+        "tapped": 102.1,
+        "elapsed": 0.41010959999999974,
+        "pulse": 3.6999999999999997
+      }
+    },
+    {
+      "name": "Marcadores creados, editados, eliminados y navegables, guardado independiente y reapertura"
+    },
+    {
+      "name": "Revisión de acorde incierto, N y final de 50 ms: bucle transitorio, evidencia manual y borrador limpio al restaurar historial"
+    },
+    {
+      "name": "PDF nativo válido, ChordPro con Unicode, posiciones y metadatos, y JSON crudo idéntico",
+      "detail": {
+        "pdf": "D:\\mis-acordes\\test-results\\practice-1796266442125\\Canción de práctica.pdf",
+        "chordpro": "D:\\mis-acordes\\test-results\\practice-1796266442125\\Canción de práctica.chordpro",
+        "json": "D:\\mis-acordes\\test-results\\practice-1796266442125\\Canción de práctica.json"
+      }
+    },
+    {
+      "name": "Reanalizar conserva marcadores guardados y mantiene pendiente la transposición sin guardarla"
+    },
+    {
+      "name": "Demucs local cancelable, cuatro WAV validados y caché reutilizada sin reanálisis ni guardado de práctica",
+      "detail": {
+        "engine": "htdemucs-4.1.0-cpu-v2",
+        "tracks": [
+          "vocals",
+          "bass",
+          "drums",
+          "other"
+        ]
+      }
+    },
+    {
+      "name": "Mezclador por streaming con niveles individuales, velocidad, seek, pausa y retorno al audio original"
+    },
+    {
+      "name": "Validación de caché al abrir Pistas, reparación con la misma clave y reproducción en la misma ventana"
+    },
+    {
+      "name": "El diálogo de navegación permite conservar o descartar sin guardar el borrador"
+    },
+    {
+      "name": "A, B, primer pulso y sección capturan el reloj real con la interfaz desfasada",
+      "detail": {
+        "Marcar A": {
+          "ms": 1685,
+          "shownMs": 1000,
+          "paused": false
+        },
+        "Marcar B": {
+          "ms": 2393,
+          "shownMs": 1000,
+          "paused": false
+        },
+        "Fijar primer pulso aquí": {
+          "ms": 2483,
+          "shownMs": 1000,
+          "paused": false
+        },
+        "Agregar sección aquí": {
+          "ms": 2577,
+          "shownMs": 1000,
+          "paused": false
+        }
+      }
+    },
+    {
+      "name": "Cerrar la ventana conserva el borrador y el trabajo hasta descartar; sale tras limpiar Demucs"
+    },
+    {
+      "name": "Sin errores JavaScript ni solicitudes externas"
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "artifacts": {
+    "pdf": "D:\\mis-acordes\\test-results\\practice-1796266442125\\Canción de práctica.pdf",
+    "chordpro": "D:\\mis-acordes\\test-results\\practice-1796266442125\\Canción de práctica.chordpro",
+    "json": "D:\\mis-acordes\\test-results\\practice-1796266442125\\Canción de práctica.json"
+  },
+  "output": "D:\\mis-acordes\\test-results\\practice-1796266442125",
+  "executable": "D:\\mis-acordes\\.local\\tuner-verification\\mis-acordes.exe",
+  "dataDir": "D:\\mis-acordes\\.local\\practice-verification-1796266442125",
+  "verifyBundled": false
+}

@@ -1,0 +1,478 @@
+{
+  "experimental": true,
+  "date": "2026-12-02",
+  "threshold_fixed_before_evaluation": 0.5,
+  "note_tolerance": {
+    "onset_ms": 50,
+    "pitch_cents": 50,
+    "offset_ratio": 0.2,
+    "offset_min_ms": 50
+  },
+  "limitations": [
+    "Six performances and two full songs are a small diagnostic sample, not a population accuracy estimate.",
+    "Basic Pitch trained using GuitarSet: note evaluation is not held out.",
+    "Isolated GuitarSet solo/comp is a domain stress test, not annotated electric-solo boundaries within a mix.",
+    "Rainfall lead annotations are incomplete; evaluation masks out unlabeled sections."
+  ],
+  "guitarset": [
+    {
+      "id": "00_BN1-129-Eb_comp",
+      "sha256": "59e1e3c9bebdabd48afe28050a2c031e6cf36e5697268301cdf2e74bc66b71f1",
+      "kind": "comp",
+      "duration_seconds": 22.32439909297052,
+      "detector_candidate_coverage": 1.0,
+      "raw_note_metrics": {
+        "precision": 0.6054,
+        "recall": 0.8421,
+        "f1_onset_pitch": 0.7044,
+        "f1_with_offsets": 0.4088,
+        "reference_count": 133,
+        "estimated_count": 185,
+        "string_agreement_among_matched_notes": null
+      },
+      "tablature_note_metrics": {
+        "precision": 0.6854,
+        "recall": 0.4586,
+        "f1_onset_pitch": 0.5495,
+        "f1_with_offsets": 0.1532,
+        "reference_count": 133,
+        "estimated_count": 89,
+        "string_agreement_among_matched_notes": 0.459
+      },
+      "timing_seconds": {
+        "detection": 5.016,
+        "separation": 0.0,
+        "transcription": 3.14,
+        "total": 8.844
+      },
+      "result": "results\\00_BN1-129-Eb_comp\\result.json"
+    },
+    {
+      "id": "00_BN1-129-Eb_solo",
+      "sha256": "2a6057d0485d8ee2f4a04175ee085d610c0f7a13194e083b13ce803bec091d43",
+      "kind": "solo",
+      "duration_seconds": 22.32439909297052,
+      "detector_candidate_coverage": 1.0,
+      "raw_note_metrics": {
+        "precision": 0.5841,
+        "recall": 0.9296,
+        "f1_onset_pitch": 0.7174,
+        "f1_with_offsets": 0.5217,
+        "reference_count": 71,
+        "estimated_count": 113,
+        "string_agreement_among_matched_notes": null
+      },
+      "tablature_note_metrics": {
+        "precision": 0.7922,
+        "recall": 0.8592,
+        "f1_onset_pitch": 0.8243,
+        "f1_with_offsets": 0.5,
+        "reference_count": 71,
+        "estimated_count": 77,
+        "string_agreement_among_matched_notes": 0.5738
+      },
+      "timing_seconds": {
+        "detection": 3.375,
+        "separation": 0.0,
+        "transcription": 0.219,
+        "total": 4.235
+      },
+      "result": "results\\00_BN1-129-Eb_solo\\result.json"
+    },
+    {
+      "id": "01_Rock1-130-A_comp",
+      "sha256": "1ead2a124768727b6ee3ddcfec2df7ad5f7087fa74ac0a49822d0028685f8731",
+      "kind": "comp",
+      "duration_seconds": 22.14721088435374,
+      "detector_candidate_coverage": 1.0,
+      "raw_note_metrics": {
+        "precision": 0.7671,
+        "recall": 0.8571,
+        "f1_onset_pitch": 0.8096,
+        "f1_with_offsets": 0.4723,
+        "reference_count": 196,
+        "estimated_count": 219,
+        "string_agreement_among_matched_notes": null
+      },
+      "tablature_note_metrics": {
+        "precision": 0.8391,
+        "recall": 0.3724,
+        "f1_onset_pitch": 0.5159,
+        "f1_with_offsets": 0.4028,
+        "reference_count": 196,
+        "estimated_count": 87,
+        "string_agreement_among_matched_notes": 0.9726
+      },
+      "timing_seconds": {
+        "detection": 3.297,
+        "separation": 0.0,
+        "transcription": 0.203,
+        "total": 4.359
+      },
+      "result": "results\\01_Rock1-130-A_comp\\result.json"
+    },
+    {
+      "id": "01_Rock1-90-C#_solo",
+      "sha256": "978ac8c3e925704f8c7f1ef592bd0819ae2ec4fba961b25aaa713baefe01a243",
+      "kind": "solo",
+      "duration_seconds": 32.0,
+      "detector_candidate_coverage": 1.0,
+      "raw_note_metrics": {
+        "precision": 0.7469,
+        "recall": 0.8963,
+        "f1_onset_pitch": 0.8148,
+        "f1_with_offsets": 0.5791,
+        "reference_count": 135,
+        "estimated_count": 162,
+        "string_agreement_among_matched_notes": null
+      },
+      "tablature_note_metrics": {
+        "precision": 0.8478,
+        "recall": 0.8667,
+        "f1_onset_pitch": 0.8571,
+        "f1_with_offsets": 0.674,
+        "reference_count": 135,
+        "estimated_count": 138,
+        "string_agreement_among_matched_notes": 0.2308
+      },
+      "timing_seconds": {
+        "detection": 4.922,
+        "separation": 0.0,
+        "transcription": 0.39,
+        "total": 6.25
+      },
+      "result": "results\\01_Rock1-90-C#_solo\\result.json"
+    },
+    {
+      "id": "02_Jazz1-130-D_comp",
+      "sha256": "7b769c278bb3d44440420a79cba1e486119f823a33f78465aa9acdcdef277df5",
+      "kind": "comp",
+      "duration_seconds": 22.14721088435374,
+      "detector_candidate_coverage": 1.0,
+      "raw_note_metrics": {
+        "precision": 0.693,
+        "recall": 0.734,
+        "f1_onset_pitch": 0.7129,
+        "f1_with_offsets": 0.3493,
+        "reference_count": 203,
+        "estimated_count": 215,
+        "string_agreement_among_matched_notes": null
+      },
+      "tablature_note_metrics": {
+        "precision": 0.7083,
+        "recall": 0.335,
+        "f1_onset_pitch": 0.4548,
+        "f1_with_offsets": 0.194,
+        "reference_count": 203,
+        "estimated_count": 96,
+        "string_agreement_among_matched_notes": 0.9265
+      },
+      "timing_seconds": {
+        "detection": 3.672,
+        "separation": 0.0,
+        "transcription": 0.203,
+        "total": 4.86
+      },
+      "result": "results\\02_Jazz1-130-D_comp\\result.json"
+    },
+    {
+      "id": "02_Jazz1-130-D_solo",
+      "sha256": "178728e013d354d2dd8c0818df8dc03cf553d81e6bb43d45a996fc6df5652433",
+      "kind": "solo",
+      "duration_seconds": 22.14721088435374,
+      "detector_candidate_coverage": 0.8871,
+      "raw_note_metrics": {
+        "precision": 0.5754,
+        "recall": 0.9364,
+        "f1_onset_pitch": 0.7128,
+        "f1_with_offsets": 0.3391,
+        "reference_count": 110,
+        "estimated_count": 179,
+        "string_agreement_among_matched_notes": null
+      },
+      "tablature_note_metrics": {
+        "precision": 0.825,
+        "recall": 0.9,
+        "f1_onset_pitch": 0.8609,
+        "f1_with_offsets": 0.3304,
+        "reference_count": 110,
+        "estimated_count": 120,
+        "string_agreement_among_matched_notes": 0.8586
+      },
+      "timing_seconds": {
+        "detection": 3.547,
+        "separation": 0.0,
+        "transcription": 0.391,
+        "total": 4.797
+      },
+      "result": "results\\02_Jazz1-130-D_solo\\result.json"
+    }
+  ],
+  "full_songs": [
+    {
+      "id": "LizNelson_Rainfall",
+      "sha256": "0e4418c19070ca828c7ebbb94d0cf1df8379a49448e7a43387f8231d1ef6ebcf",
+      "duration_ms": 284909,
+      "detected_regions": [
+        {
+          "start_ms": 0,
+          "end_ms": 15000,
+          "score": 0.9205195833333333,
+          "boundary_uncertainty_ms": 5000
+        },
+        {
+          "start_ms": 90000,
+          "end_ms": 92500,
+          "score": 0.5563445,
+          "boundary_uncertainty_ms": 5000
+        },
+        {
+          "start_ms": 97500,
+          "end_ms": 102500,
+          "score": 0.63070925,
+          "boundary_uncertainty_ms": 5000
+        },
+        {
+          "start_ms": 177500,
+          "end_ms": 192500,
+          "score": 0.7577430833333333,
+          "boundary_uncertainty_ms": 5000
+        }
+      ],
+      "timing_seconds": {
+        "detection": 54.265,
+        "separation": 0.0,
+        "transcription": 0.0,
+        "total": 54.328
+      },
+      "reference": "Author's MedleyDB lead annotations, evaluated only inside explicitly annotated intervals",
+      "lead_reference": [
+        {
+          "lead_start": "04:38.617",
+          "lead_end": "04:44.275",
+          "lead_inst": "4#acoustic_guitar"
+        },
+        {
+          "lead_start": "03:11.288",
+          "lead_end": "04:38.617",
+          "lead_inst": "1#female_singer"
+        }
+      ],
+      "annotated_seconds": 92.987,
+      "reference_guitar_seconds": 5.658,
+      "proposed_seconds_within_annotations": 1.212,
+      "temporal_metrics_within_annotations": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0,
+        "matched_seconds": 0,
+        "reference_seconds": 5.658,
+        "proposed_seconds": 1.212
+      }
+    },
+    {
+      "id": "Phoenix_ScotchMorris",
+      "sha256": "0abff2045127295b46849d7cb14614ec5d6cc2e7737c47bfd59577c103b3f41c",
+      "duration_ms": 177141,
+      "detected_regions": [],
+      "timing_seconds": {
+        "detection": 28.593,
+        "separation": 0.0,
+        "transcription": 0.0,
+        "total": 28.64
+      },
+      "reference": "Author's MedleyDB lead annotations, evaluated only inside explicitly annotated intervals",
+      "lead_reference": [
+        {
+          "lead_start": "00:00.872",
+          "lead_end": "01:10.584",
+          "lead_inst": "3#violin"
+        },
+        {
+          "lead_start": "01:10.585",
+          "lead_end": "01:15.373",
+          "lead_inst": "2#flute"
+        },
+        {
+          "lead_start": "01:15.373",
+          "lead_end": "01:45.418",
+          "lead_inst": "3#violin"
+        },
+        {
+          "lead_start": "01:45.419",
+          "lead_end": "02:20.269",
+          "lead_inst": "2#flute"
+        },
+        {
+          "lead_start": "02:20.269",
+          "lead_end": "02:56.800",
+          "lead_inst": "3#violin"
+        }
+      ],
+      "annotated_seconds": 175.926,
+      "reference_guitar_seconds": 0,
+      "proposed_seconds_within_annotations": 0,
+      "temporal_metrics_within_annotations": {
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "matched_seconds": 0,
+        "reference_seconds": 0,
+        "proposed_seconds": 0
+      }
+    }
+  ],
+  "commercial_recordings": [
+    {
+      "title": "Pink Floyd - Comfortably Numb",
+      "url": "https://www.youtube.com/watch?v=4FLjT5V5Hog",
+      "source_sha256": "c03473b6323fe6f6727cfe836445c6ab8fcddddf9c65c9371668fa69b2a4ba89",
+      "duration_ms": 382304,
+      "reference_intervals_seconds": [
+        [
+          124.8,
+          155.102040816
+        ],
+        [
+          271.608163265,
+          377.46938775399997
+        ]
+      ],
+      "detected_intervals_seconds": [
+        [
+          122.5,
+          155.0
+        ],
+        [
+          267.5,
+          320.0
+        ],
+        [
+          322.5,
+          340.0
+        ],
+        [
+          360.0,
+          372.5
+        ]
+      ],
+      "indicative_temporal_metrics": {
+        "precision": 0.9443,
+        "recall": 0.7975,
+        "f1": 0.8647,
+        "matched_seconds": 108.592,
+        "reference_seconds": 136.163,
+        "proposed_seconds": 115.0
+      },
+      "comparison_limit": "GSD annotations are for a different album edition. No time alignment or threshold tuning was fitted; temporal scores are indicative only.",
+      "notes_generated": 876,
+      "note_accuracy": null,
+      "note_accuracy_limit": "No independently annotated note reference for these recordings; counts do not measure correctness.",
+      "timing_seconds": {
+        "detection": 53.172,
+        "separation": 37.36,
+        "transcription": 4.828,
+        "total": 101.266
+      },
+      "range_source": "automatic_detection",
+      "model_sha256": {
+        "solo.safetensors": "0fcac6f4ec6f705cf4d30e6a1074be64946c28b601481e0958589b3e8d2d4f47",
+        "mert-config.json": "ea2627c4c7825cd66f3c944b6b966331604c35928174e0100cd4a82829424e32",
+        "guitar.safetensors": "d2a1745f0744721f6b8ca5bf469b67c651ea5ed1b52998cab033b2158609d411",
+        "basic-pitch.onnx": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec"
+      }
+    },
+    {
+      "title": "Queen - Bohemian Rhapsody",
+      "url": "https://www.youtube.com/watch?v=fJ9rUzIMcZQ",
+      "source_sha256": "2776c5118db133f46ac1c4a19fbbd1cfb0c84641e7c744ab528b9a9522ecd0d4",
+      "duration_ms": 359491,
+      "reference_intervals_seconds": [
+        [
+          155.585306122,
+          183.484081632
+        ],
+        [
+          276.897959183,
+          295.183673468
+        ]
+      ],
+      "detected_intervals_seconds": [
+        [
+          162.5,
+          165.0
+        ],
+        [
+          170.0,
+          182.5
+        ],
+        [
+          250.0,
+          255.0
+        ],
+        [
+          282.5,
+          292.5
+        ]
+      ],
+      "indicative_temporal_metrics": {
+        "precision": 0.8333,
+        "recall": 0.5413,
+        "f1": 0.6563,
+        "matched_seconds": 25.0,
+        "reference_seconds": 46.184,
+        "proposed_seconds": 30.0
+      },
+      "comparison_limit": "GSD annotations are for a different album edition. No time alignment or threshold tuning was fitted; temporal scores are indicative only.",
+      "notes_generated": 166,
+      "note_accuracy": null,
+      "note_accuracy_limit": "No independently annotated note reference for these recordings; counts do not measure correctness.",
+      "timing_seconds": {
+        "detection": 67.188,
+        "separation": 12.702,
+        "transcription": 3.579,
+        "total": 84.907
+      },
+      "range_source": "automatic_detection",
+      "model_sha256": {
+        "solo.safetensors": "0fcac6f4ec6f705cf4d30e6a1074be64946c28b601481e0958589b3e8d2d4f47",
+        "mert-config.json": "ea2627c4c7825cd66f3c944b6b966331604c35928174e0100cd4a82829424e32",
+        "guitar.safetensors": "d2a1745f0744721f6b8ca5bf469b67c651ea5ed1b52998cab033b2158609d411",
+        "basic-pitch.onnx": "2c3c1d144bfa61ad236e92e169c13535c880469a12a047d4e73451f2c059a0ec"
+      }
+    }
+  ],
+  "model_adapter_verification": {
+    "source": "reviewed upstream MERT code and pinned config",
+    "real_audio": "00_BN1-129-Eb_solo_mic.wav first 5 seconds",
+    "max_absolute_error": 0.0,
+    "shape": [
+      1,
+      375,
+      768
+    ],
+    "allclose_atol": 1e-05,
+    "allclose_rtol": 1e-05
+  },
+  "viewer_verification": {
+    "checks": [
+      "Real source audio and automatic tablature load without external requests",
+      "Selecting a note seeks to its absolute song time",
+      "Pitch corrections preserve a valid string/fret mapping",
+      "Invalid note times are rejected without losing the edit",
+      "Downloaded corrections retain original raw transcription",
+      "Separated guitar plays, changes speed, and highlights one current note",
+      "Readable 1024px viewer has internal tablature scrolling",
+      "No-detection result stays empty instead of inventing a tablature"
+    ],
+    "errors": [],
+    "external": []
+  },
+  "verification": {
+    "prototype_unit_tests": 6,
+    "frontend_tests": 116,
+    "packaging_tests": 17,
+    "rust": "cargo test --workspace --locked passed; optional external-runtime/music tests ignored by default",
+    "native_release": "Unchanged: no release was rebuilt or replaced for this research prototype"
+  }
+}

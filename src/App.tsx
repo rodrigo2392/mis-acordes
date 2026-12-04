@@ -8,6 +8,7 @@ import {
   Link2,
   LoaderCircle,
   Music2,
+  Mic,
   Search,
   Settings2,
   UploadCloud,
@@ -20,10 +21,19 @@ import type { Bootstrap, Progress, SongDocument } from "./lib/types";
 import { SongWorkspace } from "./components/SongWorkspace";
 import { SettingsDialog } from "./components/SettingsDialog";
 import { ChordBankDialog } from "./components/ChordBankDialog";
+import { TunerDialog } from "./components/TunerDialog";
 import { mergeSong } from "./lib/songMerge";
 import { DiscardChangesDialog } from "./components/DiscardChangesDialog";
+import { useUpdates } from "./components/useUpdates";
+import { UpdateBanner } from "./components/UpdateBanner";
+import { InstrumentSelect } from "./components/InstrumentSelect";
+import { readInstrument, INSTRUMENT_STORAGE_KEY, type Instrument } from "./lib/instrument";
 
 export default function App() {
+  const [instrument, setInstrument] = useState<Instrument>(readInstrument);
+  useEffect(() => {
+    try { localStorage.setItem(INSTRUMENT_STORAGE_KEY, instrument); } catch { /* Preference storage may be unavailable. */ }
+  }, [instrument]);
   const [data, setData] = useState<Bootstrap | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
   const [query, setQuery] = useState("");
@@ -34,6 +44,7 @@ export default function App() {
   } | null>(null);
   const [startupError, setStartupError] = useState("");
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [tunerOpen, setTunerOpen] = useState(false);
   const [chordBank, setChordBank] = useState<{ label?: string } | null>(null);
   const [youtubeOpen, setYoutubeOpen] = useState(false);
   const [youtubeUrl, setYoutubeUrl] = useState("");
@@ -66,6 +77,7 @@ export default function App() {
     (message: string, error = false) => setToast({ message, error }),
     [],
   );
+  const updates = useUpdates(data?.settings.offline ?? true, data?.settings.auto_download_updates ?? true, !!data, notify);
   const refresh = useCallback(async () => {
     await ensureCloseGuard.current?.();
     const next = await api.bootstrap();
@@ -326,17 +338,21 @@ export default function App() {
           </button>
         </div>
         <div className="toolbar-spacer" />
+        <InstrumentSelect instrument={instrument} onChange={setInstrument} />
         <button className="button" onClick={() => setChordBank({})}>
           <Guitar size={19} /> Acordes
+        </button>
+        <button className="button" onClick={() => setTunerOpen(true)}>
+          <Mic size={19} /> Afinador
         </button>
         <button
           className="offline-toggle"
           aria-pressed={data?.settings.offline ?? true}
           onClick={() => void toggleOffline()}
-          title="Permitir o desactivar descargas de YouTube"
+          title="Permitir o desactivar descargas de YouTube y actualizaciones"
         >
           <WifiOff size={17} />
-          {data?.settings.offline ? "Sin conexión" : "YouTube activado"}
+          {data?.settings.offline ? "Sin conexión" : "Con conexión"}
         </button>
         <button
           className="button"
@@ -346,6 +362,7 @@ export default function App() {
           <Settings2 size={18} /> Ajustes
         </button>
       </header>
+      <UpdateBanner updates={updates} offline={data?.settings.offline ?? true} />
       <aside className="sidebar" aria-label="Canciones">
         <div className="side-heading">
           <strong>Canciones</strong>
@@ -446,8 +463,14 @@ export default function App() {
           <SongWorkspace
             key={song.id}
             song={song}
+            instrument={instrument}
             job={job}
             modelReady={data?.diagnostics.model.available ?? false}
+            tablatureReady={data?.diagnostics.tablature?.available ?? false}
+            onGenerateTablature={async(start,end)=>{
+              const queued=await api.generateTablature(song.id,song.tablature_revision??0,start,end);
+              if(!completed.current.has(queued.job_id))setJob(queued);
+            }}
             onAnalyze={(withLyrics) => startAnalysis(song, withLyrics)}
             onSaved={(saved) =>
               setData((current) =>
@@ -531,6 +554,7 @@ export default function App() {
       )}
       {settingsOpen && data && (
         <SettingsDialog
+          updates={updates}
           settings={data.settings}
           diagnostics={data.diagnostics}
           onClose={() => setSettingsOpen(false)}
@@ -546,9 +570,12 @@ export default function App() {
       {chordBank && (
         <ChordBankDialog
           initialLabel={chordBank.label}
+          instrument={instrument}
+          onInstrumentChange={setInstrument}
           onClose={() => setChordBank(null)}
         />
       )}
+      {tunerOpen && <TunerDialog onClose={() => setTunerOpen(false)} />}
       {youtubeOpen && (
         <div
           className="modal-backdrop"

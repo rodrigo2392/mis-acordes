@@ -12,4 +12,6 @@ pub mod separation;
 pub mod service;
 pub mod sheet;
 pub mod store;
+pub mod tablature;
 pub mod tempo;
+pub mod updates;

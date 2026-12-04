@@ -47,6 +47,10 @@ test("staged Unix archives retain their bundle layout after extraction", async (
       "LICENSE",
     ])
       await fs.writeFile(path.join(root, file), "fixture");
+    await fs.writeFile(
+      path.join(root, "package.json"),
+      JSON.stringify({ version: "9.8.7" }),
+    );
     await fs.chmod(path.join(root, ".local/runtime/ffmpeg"), 0o755);
     await fs.chmod(
       path.join(root, ".local/runtime/whisper/bin/whisper-cli"),
@@ -79,7 +83,7 @@ test("staged Unix archives retain their bundle layout after extraction", async (
         await fs.readFile(path.join(resources, "runtime/ffmpeg"), "utf8"),
         "fixture",
       );
-      if (platform === "darwin")
+      if (platform === "darwin") {
         assert(
           (
             await fs.readFile(
@@ -88,6 +92,23 @@ test("staged Unix archives retain their bundle layout after extraction", async (
             )
           ).includes("<string>mis-acordes</string>"),
         );
+        const plist = await fs.readFile(
+          path.join(final, "Mis Acordes.app/Contents/Info.plist"),
+          "utf8",
+        );
+        assert.match(
+          plist,
+          /<key>NSMicrophoneUsageDescription<\/key>\s*<string>[^<]+<\/string>/,
+        );
+        assert.match(
+          plist,
+          /<key>CFBundleShortVersionString<\/key><string>9\.8\.7<\/string>/,
+        );
+        assert.match(
+          plist,
+          /<key>CFBundleVersion<\/key><string>9\.8\.7<\/string>/,
+        );
+      }
       if (process.platform !== "win32") {
         assert((await fs.stat(executable)).mode & 0o111);
         assert(

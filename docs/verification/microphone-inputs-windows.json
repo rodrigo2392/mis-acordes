@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-02",
+  "passed": true,
+  "executable": "D:\\mis-acordes\\release\\win32-x64\\Mis Acordes.exe",
+  "sha256": "C915364E9745760679034D692B7C898E13F71017F6ED7DD1BDE22C7C7EF6092F",
+  "releaseUpdated": true,
+  "previousReleaseSha256": "A79284878AF0829F6DD0FA9A784F7C39FF9AC91E6372F5413030DAFC680EDCB7",
+  "frontendTests": 167,
+  "tunerRelatedFrontendTests": 36,
+  "rustTests": 82,
+  "rustIgnoredByDefault": 13,
+  "microphonePermissionRustTests": 3,
+  "packagingTests": 17,
+  "nativeChecks": {
+    "app": 36,
+    "chordBank": 11,
+    "practice": 16,
+    "tuner": 18,
+    "updates": 8,
+    "tablature": 12,
+    "total": 101
+  },
+  "tunerEvidence": "docs/verification/guitar-tuner-release-windows.json",
+  "physicalProbe": {
+    "permissionBefore": "prompt",
+    "permissionAfter": "granted",
+    "error": null,
+    "enumeratedAudioInputsIncludingAliases": 9,
+    "selectedInputs": [
+      {
+        "label": "Stream Mix (Elgato Virtual Audio)",
+        "active": true
+      },
+      {
+        "label": "Interfaz de sonido digital (USB2 Digital Audio) (345f:2131)",
+        "active": true
+      }
+    ],
+    "recordingSaved": false
+  },
+  "limits": [
+    "Captura con dispositivos reales comprobada sin grabación; afinación acústica con guitarra física no probada.",
+    "Windows verificado; Linux/macOS no ejecutados en esta tarea."
+  ],
+  "resolvedDuringVerification": [
+    "ID de una fuente virtual nunca enumerada no prueba desconexión: se exige haber visto la entrada antes.",
+    "El recorrido nativo ahora espera el evento page de WebView2 si CDP conecta antes de crearla."
+  ],
+  "screenshots": "D:\\mis-acordes\\test-results\\tuner-1796273979527"
+}

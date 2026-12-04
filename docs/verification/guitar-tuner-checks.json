@@ -1,0 +1,31 @@
+{
+  "date": "2026-12-02",
+  "status": "development-verified-release-held",
+  "executable": "D:\\mis-acordes\\.local\\tuner-verification\\mis-acordes.exe",
+  "sha256": "978DA06C3B1786E6F7987040889C70E26AA95E90B68613731F43EC9FFBEC5A17",
+  "releaseUpdated": false,
+  "releaseSha256": "663924D2D1FCF152F3610D43424384D9ECE9B324FCE3811888E07CAA8F0AF260",
+  "frontendTests": 145,
+  "tunerTests": 25,
+  "rustTests": 69,
+  "rustExplicitlyIgnored": 10,
+  "packagingTests": 17,
+  "nativeChecks": 34,
+  "chordBankChecks": 11,
+  "practiceChecks": 16,
+  "tunerChecks": 11,
+  "evidence": [
+    "guitar-tuner-windows.json",
+    "guitar-tuner-native-windows.json",
+    "guitar-tuner-chord-bank-windows.json",
+    "guitar-tuner-practice-windows.json"
+  ],
+  "screenshots": "D:\\mis-acordes\\test-results\\tuner-1796266421235",
+  "limits": [
+    "Captura nativa con WAV de prueba y MediaStream reales; sin prueba acústica con guitarra física.",
+    "Windows verificado; Linux/macOS preparados sin ejecución nativa.",
+    "Bibliotecas de prueba aisladas; biblioteca real sin cambios.",
+    "Release conservada por instrucción explícita del usuario en el chat de tablaturas.",
+    "cargo fmt --all -- --check detectó formato pendiente en archivos de tablaturas de la sesión activa. Prettier de los archivos del afinador y git diff --check aprobaron."
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-02",
+  "status": "development-verified-release-held",
+  "platform": "Windows x64",
+  "release": {
+    "updated": false,
+    "path": "release/win32-x64/Mis Acordes.exe",
+    "baseline_sha256": "663924D2D1FCF152F3610D43424384D9ECE9B324FCE3811888E07CAA8F0AF260",
+    "verified_sha256": "663924D2D1FCF152F3610D43424384D9ECE9B324FCE3811888E07CAA8F0AF260"
+  },
+  "development_build": {
+    "command": "npm run build; cargo build -p mis-acordes --locked",
+    "executable": "target/debug/mis-acordes.exe",
+    "sha256": "AE3D3CFD3029A07BD559194BC8188CE6D591260E0F8A57AD811FB93325F7BB9D",
+    "frontend_asset": "index-DLcbP6GQ.js",
+    "neural_and_main_native_sha256": "3649EA67D2B13F41024CA73A95C9FCF371730AC124C070F7364085B7BFDB78B6",
+    "build_note": "Rust formatting only after neural/main native checks; final rebuild passed chord-bank and practice native checks. Frontend unchanged."
+  },
+  "tests": {
+    "frontend": {
+      "passed": 145,
+      "log": ".local/tablature-all-frontend.log",
+      "scope": "Integrated current tree, including concurrent tuner"
+    },
+    "packaging": {
+      "passed": 17,
+      "log": ".local/tablature-all-packaging.log"
+    },
+    "rust_workspace": {
+      "command": "cargo test --workspace --locked",
+      "passed": 70,
+      "ignored_by_default": 12,
+      "log": ".local/tablature-all-rust.log"
+    },
+    "tablature_persistence": {
+      "command": "cargo test -p mis-acordes-core --test tablature -- --include-ignored",
+      "passed": 8,
+      "includes_additional_default_ignored_tests": 2,
+      "log": ".local/tablature-persistence-tests.log",
+      "scope": "Real SQLite, process and file publication; only inference doubled for commit failure and concurrency tests"
+    },
+    "python": {
+      "prototype_core_passed": 6,
+      "worker_boundary_passed": 1,
+      "log": ".local/tablature-python.log"
+    },
+    "native_tablature": {
+      "passed": 11,
+      "errors": 0,
+      "external_requests": 0,
+      "report": "docs/verification/tablature-integration-windows.json",
+      "models": "Actual local CPU detector, HTDemucs and Basic Pitch",
+      "input": "38-second local extract from Comfortably Numb",
+      "automatic_notes": 211,
+      "automatic_regions": 1
+    },
+    "native_main": {
+      "passed": 35,
+      "errors": 0,
+      "external_requests": 0,
+      "report": "test-results/native-1796268046011/result.json"
+    },
+    "native_chord_bank": {
+      "passed": 11,
+      "errors": 0,
+      "external_requests": 0,
+      "report": "test-results/chord-bank-1796268276993/result.json"
+    },
+    "native_practice": {
+      "passed": 16,
+      "errors": 0,
+      "external_requests": 0,
+      "report": "test-results/practice-1796268295928/result.json"
+    }
+  },
+  "independent_review": {
+    "status": "approved",
+    "remaining_important_findings": 0,
+    "corrected_findings": [
+      "Use Rust audio clock to clip rounded EOF regions",
+      "Invalidate pending guitar response when leaving the tab",
+      "Preserve position, rate and playback when regenerating while listening to guitar"
+    ]
+  },
+  "screenshot": "D:\\mis-acordes\\test-results\\tablature-1796267944189\\tablature.png",
+  "limits": [
+    "Experimental note/duration/fingering proposal requiring manual review; not an accuracy guarantee",
+    "Standard tuning, 22 frets, at most ten minutes per song",
+    "MIDI review export does not reconstruct bends or expressive techniques",
+    "Windows native validation only; Linux/macOS not exercised here",
+    "OS file/save dialogs not automated; native IPC paths exercised",
+    "Ten default-ignored Rust integration tests were not rerun individually; native workflows separately exercise real Whisper, FFmpeg and Demucs"
+  ]
+}

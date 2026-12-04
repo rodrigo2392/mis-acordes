@@ -11,6 +11,9 @@ import { createPortal } from "react-dom";
 import { findGuitarChord } from "../lib/guitarChords";
 import { chordPreviewPosition } from "../lib/chordPreviewPosition";
 import { ChordDiagram } from "./ChordDiagram";
+import type { Instrument } from "../lib/instrument";
+import { findPianoChord } from "../lib/pianoChords";
+import { PianoDiagram } from "./PianoDiagram";
 
 interface Target {
   element: HTMLButtonElement;
@@ -21,7 +24,7 @@ const trigger = (node: EventTarget | null) =>
     ? node.closest<HTMLButtonElement>("button[data-chord]")
     : null;
 
-export function useChordPreview() {
+export function useChordPreview(instrument: Instrument = "guitar") {
   const id = useId();
   const card = useRef<HTMLDivElement>(null);
   const focused = useRef<HTMLButtonElement | null>(null);
@@ -151,6 +154,8 @@ export function useChordPreview() {
     };
   }, [target, id, dismiss]);
   const chord = target && findGuitarChord(target.label);
+  const piano =
+    target && instrument === "piano" && findPianoChord(target.label);
   return {
     dismiss,
     bindings: {
@@ -196,7 +201,7 @@ export function useChordPreview() {
           <div
             ref={card}
             id={id}
-            className="chord-hover-preview"
+            className={`chord-hover-preview ${instrument === "piano" ? "piano-preview" : ""}`}
             role="tooltip"
             aria-label={`Cómo tocar ${target.label}`}
             style={{
@@ -207,7 +212,13 @@ export function useChordPreview() {
             onPointerEnter={hold}
             onPointerLeave={leave}
           >
-            {chord ? (
+            {piano ? (
+              <>
+                <p>{piano.name}</p>
+                <PianoDiagram label={target.label} chord={piano} />
+                <small>Bajo: {piano.bass.name}</small>
+              </>
+            ) : chord && instrument === "guitar" ? (
               <>
                 <p>{chord.name}</p>
                 <ChordDiagram

@@ -38,7 +38,7 @@ const suffixPattern = [
   String.raw`(?:(?:add|omit|no|[#b♯♭])(?:13|11|[245679])|sus[24]?|alt|\([#b♯♭0-9,+-]+\))*`,
 ].join("");
 const chord = new RegExp(
-  String.raw`^${notePattern}[ \t]*:?[ \t]*(${suffixPattern})(?:/${notePattern})?$`,
+  String.raw`^${notePattern}[ \t]*:?[ \t]*(${suffixPattern})(?:[ \t]*/[ \t]*${notePattern})?$`,
   "i",
 );
 const qualities: Record<string, string> = {

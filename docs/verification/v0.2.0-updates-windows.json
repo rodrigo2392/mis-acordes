@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "Native IPC refuses update checks and downloads offline; legacy preferences get defaults"
+    },
+    {
+      "name": "Actual native HTTPS query to the public GitHub repository",
+      "detail": {
+        "sequence": 2,
+        "current_version": "0.2.0",
+        "phase": "idle",
+        "release": null,
+        "downloaded_bytes": 0,
+        "error": null
+      }
+    },
+    {
+      "name": "New-version banner and manual download preference persist without covering the workspace",
+      "detail": {
+        "banner": {
+          "x": 0,
+          "y": 58,
+          "width": 1440,
+          "height": 66.5
+        },
+        "main": {
+          "x": 238,
+          "y": 124.5,
+          "width": 1202,
+          "height": 835.5
+        },
+        "sidebar": {
+          "x": 0,
+          "y": 124.5,
+          "width": 238,
+          "height": 835.5
+        }
+      }
+    },
+    {
+      "name": "Download progress and recoverable error are visible"
+    },
+    {
+      "name": "Retry reaches ready state and explains portable installation without closing the app"
+    },
+    {
+      "name": "Enabling automatic downloads fetches the next version; dismissed downloads remain in Settings"
+    },
+    {
+      "name": "The six-hour scheduled check announces and downloads another version"
+    },
+    {
+      "name": "Offline state disables downloads and the banner fits the minimum window width"
+    }
+  ],
+  "errors": [],
+  "output": "D:\\mis-acordes\\test-results\\updates-1796350087508",
+  "dataDir": "D:\\mis-acordes\\.local\\updates-verification-1796350087508",
+  "executable": "D:\\mis-acordes\\release\\win32-x64\\Mis Acordes.exe",
+  "bundledResources": true,
+  "liveGitHub": {
+    "sequence": 2,
+    "current_version": "0.2.0",
+    "phase": "idle",
+    "release": null,
+    "downloaded_bytes": 0,
+    "error": null
+  },
+  "limitations": "UI download responses are simulated. Actual ZIP transfer, checksum, cache and cancellation are verified separately in Rust."
+}

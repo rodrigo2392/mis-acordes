@@ -13,6 +13,7 @@ import {
   tapTempo,
 } from "../lib/practiceTiming";
 import { clock } from "../lib/timeline";
+import { Minus, Plus, RotateCcw } from "lucide-react";
 import type {
   ChordSegment,
   PracticeSettings,
@@ -21,8 +22,10 @@ import type {
   TempoEstimate,
 } from "../lib/types";
 import "../practice.css";
+import type { Instrument } from "../lib/instrument";
 
 interface Props {
+  instrument?: Instrument;
   contentRevision?: number;
   settings: PracticeSettings;
   onChange: (settings: PracticeSettings) => void;
@@ -146,9 +149,11 @@ export function PracticeTools(props: Props) {
     captureTime: () => mediaTime(props.getTime(), duration),
     update,
   };
+  const toneDisabled =
+    saving || busy || !props.chords.some((chord) => chord.label !== "N");
   const panels = [
     <LoopControls {...timeProps} />,
-    <ToneControls settings={settings} update={update} />,
+    <ToneControls settings={settings} update={update} instrument={props.instrument} />,
     <RhythmControls
       {...timeProps}
       busy={busy}
@@ -174,51 +179,65 @@ export function PracticeTools(props: Props) {
   ];
 
   return (
-    <details className="practice-tools">
-      <summary>
-        Herramientas
-        {pending && (
-          <span className="practice-pending">Cambios sin guardar</span>
-        )}
-      </summary>
-      <div className="practice-body">
-        <div
-          role="tablist"
-          aria-label="Herramientas de práctica"
-          className="practice-tabs"
-        >
-          {TABS.map((label, index) => (
-            <button
-              key={label}
-              id={`${id}-tab-${index}`}
-              ref={(element) => {
-                tabs.current[index] = element;
-              }}
-              type="button"
-              role="tab"
-              aria-selected={index === tab}
-              aria-controls={`${id}-panel-${index}`}
-              tabIndex={index === tab ? 0 : -1}
-              onClick={() => selectTab(index)}
-              onKeyDown={moveTab}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        {TABS.map((label, index) => (
-          <div
-            key={label}
-            id={`${id}-panel-${index}`}
-            role="tabpanel"
-            aria-labelledby={`${id}-tab-${index}`}
-            hidden={index !== tab}
+    <div className="practice-area">
+      <div
+        className="transpose-bar"
+        role="group"
+        aria-label="Transponer acordes"
+      >
+        <strong>Transponer acordes</strong>
+        <div className="transpose-stepper">
+          <button
+            className="icon-button"
+            type="button"
+            aria-label="Bajar todos los acordes un semitono"
+            title="Bajar todos los acordes un semitono"
+            disabled={toneDisabled || settings.transpose <= -12}
+            onClick={() =>
+              update({ transpose: Math.max(-12, latest.current.transpose - 1) })
+            }
           >
-            <fieldset className="practice-controls" disabled={saving}>
-              {panels[index]}
-            </fieldset>
-          </div>
-        ))}
+            <Minus size={18} />
+          </button>
+          <output
+            aria-label="Transposición actual"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            {settings.transpose > 0
+              ? `+${settings.transpose}`
+              : settings.transpose}{" "}
+            {Math.abs(settings.transpose) === 1 ? "semitono" : "semitonos"}
+          </output>
+          <button
+            className="icon-button"
+            type="button"
+            aria-label="Subir todos los acordes un semitono"
+            title="Subir todos los acordes un semitono"
+            disabled={toneDisabled || settings.transpose >= 12}
+            onClick={() =>
+              update({ transpose: Math.min(12, latest.current.transpose + 1) })
+            }
+          >
+            <Plus size={18} />
+          </button>
+        </div>
+        <button
+          className="button small"
+          type="button"
+          aria-label="Restablecer transposición"
+          title="Volver a 0 semitonos; conserva la cejilla"
+          disabled={toneDisabled || settings.transpose === 0}
+          onClick={() => update({ transpose: 0 })}
+        >
+          <RotateCcw size={16} /> Restablecer
+        </button>
+        {settings.capo > 0 && props.instrument !== "piano" && (
+          <span className="practice-note">Cejilla: traste {settings.capo}</span>
+        )}
+        <span className="practice-note">
+          El audio conserva su tono original.
+        </span>
         {(pending || saving) && (
           <div className="practice-save">
             <button
@@ -229,15 +248,62 @@ export function PracticeTools(props: Props) {
             >
               {saving ? "Guardando práctica…" : "Guardar práctica"}
             </button>
-            {saveError && (
-              <p className="field-error" role="alert">
-                {saveError}
-              </p>
-            )}
           </div>
         )}
+        {saveError && (
+          <p className="field-error" role="alert">
+            {saveError}
+          </p>
+        )}
       </div>
-    </details>
+      <details className="practice-tools">
+        <summary>
+          Herramientas
+          {pending && (
+            <span className="practice-pending">Cambios sin guardar</span>
+          )}
+        </summary>
+        <div className="practice-body">
+          <div
+            role="tablist"
+            aria-label="Herramientas de práctica"
+            className="practice-tabs"
+          >
+            {TABS.map((label, index) => (
+              <button
+                key={label}
+                id={`${id}-tab-${index}`}
+                ref={(element) => {
+                  tabs.current[index] = element;
+                }}
+                type="button"
+                role="tab"
+                aria-selected={index === tab}
+                aria-controls={`${id}-panel-${index}`}
+                tabIndex={index === tab ? 0 : -1}
+                onClick={() => selectTab(index)}
+                onKeyDown={moveTab}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          {TABS.map((label, index) => (
+            <div
+              key={label}
+              id={`${id}-panel-${index}`}
+              role="tabpanel"
+              aria-labelledby={`${id}-tab-${index}`}
+              hidden={index !== tab}
+            >
+              <fieldset className="practice-controls" disabled={saving}>
+                {panels[index]}
+              </fieldset>
+            </div>
+          ))}
+        </div>
+      </details>
+    </div>
   );
 }
 
@@ -312,7 +378,8 @@ function LoopControls({ settings, duration, captureTime, update }: TimeProps) {
 function ToneControls({
   settings,
   update,
-}: Pick<Props, "settings"> & { update: UpdatePractice }) {
+  instrument = "guitar",
+}: Pick<Props, "settings" | "instrument"> & { update: UpdatePractice }) {
   return (
     <>
       <div className="practice-row">
@@ -333,7 +400,7 @@ function ToneControls({
             )}
           </select>
         </label>
-        <label>
+        {instrument === "guitar" && <label>
           Cejilla
           <select
             value={settings.capo}
@@ -345,7 +412,7 @@ function ToneControls({
               </option>
             ))}
           </select>
-        </label>
+        </label>}
         <label className="check-label">
           <input
             type="checkbox"
@@ -355,7 +422,7 @@ function ToneControls({
           Preferir bemoles
         </label>
       </div>
-      <p className="practice-note">El audio conserva su tono original.</p>
+      {instrument === "piano" && settings.capo > 0 && <p className="practice-note">La cejilla guardada solo se aplica en Guitarra.</p>}
     </>
   );
 }

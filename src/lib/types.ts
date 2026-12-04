@@ -31,6 +31,8 @@ export interface Edits {
   chords: ChordSegment[] | null;
 }
 export interface SongDocument {
+  tablature?: TabDocument | null;
+  tablature_revision?: number;
   schema_version: number;
   id: string;
   title: string;
@@ -79,7 +81,9 @@ export interface StemTrack {
   src: string;
 }
 export interface Settings {
+  tablature_path: string;
   offline: boolean;
+  auto_download_updates: boolean;
   language: string;
   model_path: string;
   ffmpeg_path: string;
@@ -98,6 +102,7 @@ export interface ToolStatus {
   detail: string;
 }
 export interface Diagnostics {
+  tablature?: ToolStatus;
   transcription_thread_limit?: number | null;
   tools: ToolStatus[];
   model: ToolStatus;
@@ -117,4 +122,35 @@ export interface Bootstrap {
   settings: Settings;
   diagnostics: Diagnostics;
   current_job: Progress | null;
+}
+
+export interface TabNote {
+  id: string;
+  start_ms: number;
+  end_ms: number;
+  midi: number;
+  string: number | null;
+  fret: number | null;
+  amplitude: number;
+  pitch_bend_bins?: number[];
+  pitch_bend_step_ms?: number | null;
+  manually_edited?: boolean;
+}
+export interface TabRegion {
+  id: string;
+  start_ms: number;
+  end_ms: number;
+  score: number;
+}
+export interface TabContent {
+  regions: TabRegion[];
+  notes: TabNote[];
+}
+export interface TabDocument {
+  original: TabContent;
+  edits: TabContent | null;
+  source_sha256: string;
+  guitar_file: string | null;
+  guitar_sha256: string | null;
+  metadata: Record<string, unknown>;
 }

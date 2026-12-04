@@ -29,6 +29,46 @@ fn song() -> SongDocument {
 }
 
 #[test]
+fn piano_exports_ignore_capo_without_changing_saved_practice_or_json() {
+    let dir = tempfile::tempdir().unwrap();
+    let store = Store::open(dir.path()).unwrap();
+    let original = store.create_song("Piano", "local").unwrap();
+    let fixture = song();
+    let original = store.save_analysis(&original.id, mis_acordes_core::model::AnalysisResult {
+        duration_ms: fixture.duration_ms,
+        lyrics: fixture.lyrics.clone(),
+        chords: fixture.chords.clone(),
+        warnings: vec![],
+        analysis: serde_json::json!({}),
+    }).unwrap();
+    let mut edits = original.edits.clone();
+    edits.lyrics = Some(fixture.lyrics.clone());
+    edits.chords = Some(fixture.chords.clone());
+    store.save_edits(&original.id, original.revision, edits).unwrap();
+    let current = store.load_song(&original.id).unwrap();
+    let mut practice = current.practice.clone();
+    practice.transpose = 4;
+    practice.capo = 2;
+    store.save_practice(&original.id, current.revision, practice).unwrap();
+    let before = serde_json::to_value(store.load_song(&original.id).unwrap()).unwrap();
+    let piano = dir.path().join("piano.txt");
+    let guitar = dir.path().join("guitar.txt");
+    let chordpro = dir.path().join("piano.cho");
+    let json = dir.path().join("piano.json");
+    store.export_for_instrument(&original.id, "txt", &piano, true).unwrap();
+    store.export(&original.id, "txt", &guitar).unwrap();
+    store.export_for_instrument(&original.id, "chordpro", &chordpro, true).unwrap();
+    store.export_for_instrument(&original.id, "json", &json, true).unwrap();
+    let piano_text = std::fs::read_to_string(piano).unwrap();
+    let guitar_text = std::fs::read_to_string(guitar).unwrap();
+    assert!(piano_text.contains("G#m"), "{piano_text}");
+    assert!(guitar_text.contains("F#m"), "{guitar_text}");
+    assert!(!std::fs::read_to_string(chordpro).unwrap().contains("{capo: 2}"));
+    assert_eq!(serde_json::from_slice::<serde_json::Value>(&std::fs::read(json).unwrap()).unwrap(), before);
+    assert_eq!(serde_json::to_value(store.load_song(&original.id).unwrap()).unwrap(), before);
+}
+
+#[test]
 fn shared_transposition_examples() {
     let cases: Vec<(String, i32, bool, String)> =
         serde_json::from_str(include_str!("../../../fixtures/practice-transpose.json")).unwrap();

@@ -45,12 +45,16 @@ import { usePracticeSettings } from "./usePracticeSettings";
 import { usePracticeTransport } from "./usePracticeTransport";
 import { useStemMixer } from "./useStemMixer";
 import { PracticeTools } from "./PracticeTools";
+import { TablaturePanel } from "./TablaturePanel";
 import { transposeLabel } from "../lib/transpose";
 import { beatGrid } from "../lib/practiceTiming";
 import { findGuitarChord } from "../lib/guitarChords";
 import { auditionRange } from "../lib/practice";
+import { guideShift, type Instrument } from "../lib/instrument";
+import { PianoChordGuide } from "./PianoChordGuide";
 
 interface Props {
+  instrument?: Instrument;
   song: SongDocument;
   job: Progress | null;
   modelReady: boolean;
@@ -63,8 +67,11 @@ interface Props {
   onOpenChords: (label?: string) => void;
   onDelete: () => Promise<void>;
   onPrepareStems: () => Promise<void>;
+  tablatureReady: boolean;
+  onGenerateTablature:(start?:number,end?:number)=>Promise<void>;
 }
 export function SongWorkspace({
+  instrument = "guitar",
   song,
   job,
   modelReady,
@@ -77,6 +84,8 @@ export function SongWorkspace({
   onOpenChords,
   onDelete,
   onPrepareStems,
+  tablatureReady,
+  onGenerateTablature,
 }: Props) {
   const [lyrics, setLyrics] = useState<LyricSegment[]>(
     song.edits.lyrics ?? song.lyrics,
@@ -85,6 +94,10 @@ export function SongWorkspace({
     song.edits.chords ?? song.chords,
   );
   const [editing, setEditing] = useState(false);
+  const [showTablature,setShowTablature]=useState(false);
+  const [tabDirty,setTabDirty]=useState(false);
+  const [tabAudio,setTabAudio]=useState<string|null>(null);
+  const tabAudioRequest=useRef(0);
   const [dirty, setDirty] = useState(false);
   const [saving, setSaving] = useState(false);
   const [withLyrics, setWithLyrics] = useState(true);
@@ -121,7 +134,7 @@ export function SongWorkspace({
     bindings: previewBindings,
     preview,
     dismiss: dismissPreview,
-  } = useChordPreview();
+  } = useChordPreview(instrument);
   useEffect(dismissPreview, [dismissPreview, editing, song.id, song.revision]);
   const audio = useRef<HTMLAudioElement>(null);
   const playbackSettings = auditionLoop
@@ -192,8 +205,8 @@ export function SongWorkspace({
     song.analysis.run_id,
   ]);
   useLayoutEffect(
-    () => onDirty(dirty || practice.pending),
-    [dirty, practice.pending, onDirty],
+    () => onDirty(dirty || practice.pending || tabDirty),
+    [dirty, practice.pending, tabDirty, onDirty],
   );
   const activeJob = job?.song_id === song.id ? job : null;
   const busy = !!activeJob;
@@ -231,7 +244,7 @@ export function SongWorkspace({
     setDirty(true);
   };
   const viewChords = useMemo(() => {
-    const shift = practice.settings.transpose - practice.settings.capo;
+    const shift = guideShift(practice.settings.transpose, practice.settings.capo, instrument);
     if (!shift && !practice.settings.prefer_flats) return chords;
     return chords.map((c) => ({
       ...c,
@@ -243,6 +256,7 @@ export function SongWorkspace({
     practice.settings.transpose,
     practice.settings.capo,
     practice.settings.prefer_flats,
+    instrument,
   ]);
   const displayChords = useMemo(() => readableChords(viewChords), [viewChords]);
   const pulseLines = useMemo(
@@ -284,6 +298,28 @@ export function SongWorkspace({
       }
     }
   };
+  const listenTabGuitar=async(enabled:boolean)=>{
+    const request=++tabAudioRequest.current;
+    if(!enabled&&tabAudio===null)return;
+    const source=enabled?await api.tablatureAudio(song.id):audioSource;
+    if(request!==tabAudioRequest.current||!audio.current)return;
+    const element=audio.current,position=element.currentTime,resume=!element.paused;
+    element.pause();setMixerEnabled(false);
+    element.addEventListener("loadedmetadata",()=>{
+      if(request!==tabAudioRequest.current)return;
+      element.currentTime=Math.min(position,element.duration||position);
+      element.playbackRate=rate;
+      if(resume)void element.play().catch(error=>notify(String(error),true));
+    },{once:true});
+    setTabAudio(enabled?source:null);
+  };
+  useEffect(()=>{
+    if(!showTablature){tabAudioRequest.current++;if(tabAudio)void listenTabGuitar(false).catch(e=>notify(String(e),true));}
+  },[showTablature]);
+  useEffect(()=>{
+    tabAudioRequest.current++;
+    if(tabAudio)void listenTabGuitar(false).catch(e=>notify(String(e),true));
+  },[song.analysis.run_id,song.tablature?.guitar_file]);
   const deleteSong = async () => {
     const element = audio.current;
     const source = element?.getAttribute("src");
@@ -336,7 +372,7 @@ export function SongWorkspace({
     }
   };
   const exportSong = async (format: "txt" | "json" | "pdf" | "chordpro") => {
-    if (practice.pending) {
+    if (practice.pending || tabDirty) {
       notify("Guarda la práctica antes de exportar.", true);
       return;
     }
@@ -360,7 +396,7 @@ export function SongWorkspace({
         ],
       });
       if (!path) return;
-      await api.export(song.id, format, path);
+      await api.export(song.id, format, path, instrument);
       notify("La exportación está guardada.");
     } catch (e) {
       notify(String(e), true);
@@ -448,7 +484,7 @@ export function SongWorkspace({
           <button
             className="button"
             aria-label={ready ? "Volver a analizar" : "Analizar canción"}
-            disabled={!!job || dirty}
+            disabled={!!job || dirty || tabDirty}
             onClick={() => {
               void (async () => {
                 await onAnalyze(withLyrics);
@@ -488,7 +524,7 @@ export function SongWorkspace({
               <button
                 className="button"
                 onClick={() => void exportSong(exportFormat)}
-                disabled={dirty}
+                disabled={dirty || tabDirty}
               >
                 <ArrowDownToLine size={18} /> Exportar{" "}
                 {exportFormat === "chordpro"
@@ -573,7 +609,7 @@ export function SongWorkspace({
       )}
       {ready && (
         <>
-          <section className="player-card">
+          <section className={`player-card ${instrument === "piano" && !editing && !showTablature ? "has-piano" : ""}`}>
             <button
               className="current-chord"
               aria-label="Ver diagrama del acorde actual"
@@ -590,6 +626,7 @@ export function SongWorkspace({
                   : "—"}
               </strong>
             </button>
+            {instrument === "piano" && !editing && !showTablature && <PianoChordGuide label={activeChord?.label} />}
             <div className="player-body">
               <div className="transport">
                 <button
@@ -741,7 +778,7 @@ export function SongWorkspace({
             </div>
             <audio
               ref={audio}
-              src={audioSource ?? undefined}
+              src={tabAudio ?? audioSource ?? undefined}
               preload="metadata"
               onTimeUpdate={(e) => setTime(e.currentTarget.currentTime * 1000)}
               onPlay={() => setPlaying(true)}
@@ -760,8 +797,9 @@ export function SongWorkspace({
               }}
             />
           </section>
-          {!editing && (
+          {!editing && !showTablature && (
             <PracticeTools
+              instrument={instrument}
               settings={practice.settings}
               contentRevision={song.revision}
               onChange={changePractice}
@@ -825,8 +863,9 @@ export function SongWorkspace({
                 Las correcciones se guardan en el tono original.
               </p>
             )}
-          {!editing && (
+          {!editing && !showTablature && (
             <SongChordDiagrams
+              instrument={instrument}
               chords={viewChords}
               activeLabel={activeChord?.label}
               onOpen={onOpenChords}
@@ -835,22 +874,23 @@ export function SongWorkspace({
           <div className="results-toolbar">
             <div className="results-tabs">
               <button
-                className={!editing ? "selected" : ""}
+                className={!editing && !showTablature ? "selected" : ""}
                 aria-label="Acompañamiento"
-                onClick={() => setEditing(false)}
+                onClick={() => {setShowTablature(false);setEditing(false);}}
               >
                 Letra y acordes
               </button>
               <button
-                className={editing ? "selected" : ""}
+                className={editing && !showTablature ? "selected" : ""}
                 aria-label="Editar resultado"
                 disabled={busy}
-                onClick={() => setEditing(true)}
+                onClick={() => {setShowTablature(false);setEditing(true);}}
               >
                 <Pencil size={18} /> Editar{dirty ? " *" : ""}
               </button>
+              <button className={showTablature?"selected":""} aria-label="Tablaturas experimentales" onClick={()=>{setShowTablature(true);setEditing(false);}}>Tablaturas <small>experimental</small>{tabDirty?" *":""}</button>
             </div>
-            <div className="result-actions">
+            <div className="result-actions" style={showTablature?{display:"none"}:undefined}>
               {dirty && (
                 <button
                   className="button primary"
@@ -912,7 +952,8 @@ export function SongWorkspace({
               )}
             </div>
           </div>
-          {editing ? (
+          <TablaturePanel song={song} visible={showTablature} busy={!!job||saving} runtimeReady={tablatureReady} time={time} getTime={()=>audio.current?audio.current.currentTime*1000:time} onSeek={seek} onSaved={onSaved} onDirty={setTabDirty} onGenerate={onGenerateTablature} onSettings={onSettings} onListenGuitar={listenTabGuitar} listeningGuitar={tabAudio!==null} loopStart={practice.settings.loop_start_ms} loopEnd={practice.settings.loop_end_ms} notify={notify}/>
+          {!showTablature && (editing ? (
             <SongEditor
               duration={song.duration_ms}
               lyrics={lyrics}
@@ -978,14 +1019,14 @@ export function SongWorkspace({
                 </aside>
               )}
             </div>
-          )}
+          ))}
         </>
       )}
       {preview}
       {deleteOpen && (
         <DeleteSongDialog
           title={song.title}
-          dirty={dirty || practice.pending}
+          dirty={dirty || practice.pending || tabDirty}
           onClose={() => setDeleteOpen(false)}
           onConfirm={deleteSong}
         />

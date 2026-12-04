@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "Disponible sin canción; seis cuerdas, pausa y permiso solo al activar"
+    },
+    {
+      "name": "Captura nativa WebView2 de 110 Hz detectada como La afinada",
+      "detail": {
+        "audio": {
+          "channelCount": 1,
+          "echoCancellation": false,
+          "noiseSuppression": false,
+          "autoGainControl": false
+        },
+        "video": false
+      }
+    },
+    {
+      "name": "Indicaciones subir/bajar y cuerda equivocada sin corregir octavas"
+    },
+    {
+      "name": "El silencio retira la lectura y la aguja"
+    },
+    {
+      "name": "Detener, reactivar y Escape liberan pistas/contextos y devuelven el foco"
+    },
+    {
+      "name": "Permiso denegado, dispositivo ausente y ocupado explicados con reintento"
+    },
+    {
+      "name": "Cerrar durante el permiso libera también la captura concedida tarde"
+    },
+    {
+      "name": "Seis cuerdas afinadas mediante MediaStream y Web Audio reales"
+    },
+    {
+      "name": "El evento de ocultación detiene la captura sin reactivarla al volver"
+    },
+    {
+      "name": "Foco contenido, movimiento reducido y diálogo legible a 1024×768 y 390 px"
+    },
+    {
+      "name": "Sin errores JavaScript ni peticiones externas"
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "output": "D:\\mis-acordes\\test-results\\tuner-1796266421235",
+  "executable": "D:\\mis-acordes\\.local\\tuner-verification\\mis-acordes.exe",
+  "capture": "WAV sintético de 110 Hz vía dispositivo de prueba nativo; seis osciladores vía MediaStream; no prueba acústica con guitarra física"
+}

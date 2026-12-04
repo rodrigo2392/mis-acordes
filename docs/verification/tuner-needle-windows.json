@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-02",
+  "passed": true,
+  "executable": "D:\\mis-acordes\\release\\win32-x64\\Mis Acordes.exe",
+  "sha256": "E1236794A66AD5A739CBFDACD501E9884F4263D38D72DF7FA87ADC2D2C8C4850",
+  "previousReleaseSha256": "C915364E9745760679034D692B7C898E13F71017F6ED7DD1BDE22C7C7EF6092F",
+  "cause": "La UI ocultaba la aguja para diferencias de más de 600 cents, ponía cero en el valor accesible y conservaba una referencia central verde con la etiqueta fija Afinada.",
+  "regressionRed": "El recorrido sobre la release anterior falló: 0 !== 1 indicadores móviles visibles con una señal válida fuera de escala.",
+  "change": "Conservar aguja limitada a extremos, mostrar desviación y Fuera de escala, referencia gris de 0 cents y punta visible; verde solo para la lectura afinada. Detector de frecuencia sin cambios.",
+  "targetHz": 110,
+  "signalFrequenciesHz": [
+    108,
+    112,
+    165,
+    73.4,
+    110
+  ],
+  "renderedNeedlePositionPercent": {
+    "leftNeedle": 37.64778968710755,
+    "rightNeedle": 66.75247940761915,
+    "lowLimit": 4,
+    "highLimit": 96,
+    "center": 50.0023801847582
+  },
+  "positionScope": "Posiciones de izquierda/derecha/centro medidas con getBoundingClientRect; extremos verificados dentro de ±0.2 puntos porcentuales de los límites.",
+  "frontendTests": 167,
+  "rustTests": 82,
+  "rustIgnoredByDefault": 13,
+  "packagingTests": 17,
+  "tunerNativeChecks": 19,
+  "totalIntegratedNativeChecks": 102,
+  "tunerEvidence": "docs/verification/guitar-tuner-release-windows.json",
+  "screenshots": "D:\\mis-acordes\\test-results\\tuner-1796276131062",
+  "limits": [
+    "El ajuste corrige la representación de la aguja; no sustituye el detector ni certifica afinación acústica de una guitarra física.",
+    "El diagnóstico de Mic In recibió señal sin guardar audio; no se infiere la cuerda física sin referencia independiente.",
+    "Windows verificado; Linux/macOS no ejecutados en esta tarea."
+  ]
+}

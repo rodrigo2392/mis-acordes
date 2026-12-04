@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "El binario nativo incorpora el frontend actual",
+      "detail": "index-BccQuBS1.js"
+    },
+    {
+      "name": "Motor de tablaturas resuelto desde los recursos de la release",
+      "detail": "D:\\mis-acordes\\release\\win32-x64\\runtime\\tablature"
+    },
+    {
+      "name": "Generación automática real, sin servicios externos",
+      "detail": {
+        "notes": 211,
+        "regions": 1
+      }
+    },
+    {
+      "name": "Correcciones persistentes tras reapertura, con análisis original intacto"
+    },
+    {
+      "name": "Insertar y quitar notas no altera el análisis original"
+    },
+    {
+      "name": "La guitarra separada utiliza el mismo reproductor y conserva el reloj"
+    },
+    {
+      "name": "Una respuesta tardía de guitarra no cambia el audio al salir de Tablaturas"
+    },
+    {
+      "name": "Exportaciones TXT/MIDI/JSON desde las correcciones guardadas"
+    },
+    {
+      "name": "Tiempos inválidos y navegación con borrador se protegen"
+    },
+    {
+      "name": "Regenerar un tramo A–B conserva las notas manuales"
+    },
+    {
+      "name": "Cancelación termina Python, limpia temporales y conserva la tablatura previa"
+    },
+    {
+      "name": "Runtime ausente impide generar, pero conserva lectura y corrección"
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "data": "D:\\mis-acordes\\.local\\tablature-native-1796350142612",
+  "output": "D:\\mis-acordes\\test-results\\tablature-1796350142612",
+  "executable": "D:\\mis-acordes\\release\\win32-x64\\Mis Acordes.exe",
+  "release_updated": true,
+  "bundledResources": true
+}

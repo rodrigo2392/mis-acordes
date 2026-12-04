@@ -37,5 +37,8 @@
   ["La menor", 0, false, "La menor"],
   ["Si no lo sé", 3, false, "Si no lo sé"],
   ["Cminmin", 3, false, "Cminmin"],
+  ["C / E", 2, false, "D/F#"],
+  ["C/ E", 2, false, "D/F#"],
+  ["Sib / Fa", -2, true, "Ab/Eb"],
   ["", -1, false, ""]
 ]

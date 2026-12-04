@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-03",
+  "passed": true,
+  "executable": "D:\\mis-acordes\\release\\win32-x64\\Mis Acordes.exe",
+  "sha256": "A3B1C1C98D86A549AC121720FF5FBEA0763E784E61CA271468F5554D78E3935B",
+  "frontendTests": 190,
+  "rustTests": 83,
+  "rustIgnoredByDefault": 13,
+  "packagingTests": 17,
+  "nativeCheckCounts": {
+    "native": 35,
+    "chordBank": 11,
+    "piano": 6,
+    "practice": 17
+  },
+  "totalNativeChecks": 69,
+  "nativeEvidenceFiles": {
+    "native": "docs/verification/integrated-native-windows.json",
+    "chordBank": "docs/verification/integrated-chord-bank-windows.json",
+    "piano": "docs/verification/piano-windows.json",
+    "practice": "docs/verification/integrated-practice-windows.json"
+  },
+  "review": {
+    "independentReview": true,
+    "unresolvedFindings": [],
+    "fixed": [
+      "Spaced slash-bass symbols transpose consistently in TypeScript and Rust",
+      "Piano aliases produce a single active card",
+      "Exact bank result and detail share spelling and bass",
+      "Compact player preserves reading space; export selector keeps its intended width"
+    ],
+    "screenshotsReviewed": [
+      "01-piano-bank.png",
+      "02-piano-song.png",
+      "03-piano-compact.png"
+    ]
+  },
+  "userLibraryModified": false,
+  "githubPublished": false
+}

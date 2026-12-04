@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-03",
+  "passed": true,
+  "executable": "D:\\mis-acordes\\release\\win32-x64\\Mis Acordes.exe",
+  "sha256": "A3B1C1C98D86A549AC121720FF5FBEA0763E784E61CA271468F5554D78E3935B",
+  "buildCommand": "npm run desktop:release",
+  "integratedWithPiano": true,
+  "frontendTests": 190,
+  "rustTests": 83,
+  "rustIgnoredByDefault": 13,
+  "packagingTests": 17,
+  "nativeCheckCounts": {
+    "native": 36,
+    "chordBank": 11,
+    "practice": 17
+  },
+  "nativeEvidenceFiles": {
+    "native": "docs/verification/transposition-native-windows.json",
+    "chordBank": "docs/verification/transposition-chordBank-windows.json",
+    "practice": "docs/verification/transposition-practice-windows.json"
+  },
+  "screenshotsReviewed": [
+    "test-results/practice-1796346632823/00-transposicion-directa.png",
+    "test-results/practice-1796346632823/00-transposicion-980.png"
+  ],
+  "verified": [
+    "Subir y bajar todos los acordes por semitonos, rango -12 a +12",
+    "Restablecer transposición sin borrar cejilla",
+    "Hoja, secuencia, acorde actual y hover sincronizados",
+    "Teclado y foco conservado",
+    "Error de guardado visible con panel cerrado, borrador conservado y reintento real",
+    "Guardado nativo y reapertura por canción",
+    "Audio original sin cambios de fuente, velocidad ni interrupción",
+    "Regresión integrada con bibliotecas aisladas y recursos empaquetados"
+  ],
+  "simulatedFailure": "Solo la respuesta HTTP de IPC save_practice se simula para el error de guardado; guardados posteriores y reapertura son nativos.",
+  "userLibraryModified": false,
+  "githubPublished": false,
+  "sourceIncludesUncommittedIntegratedChanges": true
+}

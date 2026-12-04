@@ -1,0 +1,78 @@
+{
+  "ok": true,
+  "platform": "win32",
+  "arch": "x64",
+  "archive": "D:\\mis-acordes\\.local\\publish\\mis-acordes-win32-x64.zip",
+  "archiveSha256": "d2ca3785382c5dc0677966219378a3af58e538ac0174f626eff3504a8cc90f24",
+  "payloadFiles": 24,
+  "verifiedManifestFiles": 23,
+  "work": "D:\\mis-acordes\\.local\\public-verification-1796350124088",
+  "runtime": "D:\\mis-acordes\\.local\\public-verification-1796350124088\\extracted\\win32-x64\\runtime",
+  "data": "D:\\mis-acordes\\.local\\public-verification-1796350124088\\data",
+  "diagnostics": {
+    "data_dir": "D:\\mis-acordes\\.local\\public-verification-1796350124088\\data",
+    "model": {
+      "available": true,
+      "detail": "GGML local · procesamiento por CPU",
+      "name": "Modelo Whisper",
+      "path": "D:\\mis-acordes\\.local\\public-verification-1796350124088\\extracted\\win32-x64\\models/ggml-small.bin"
+    },
+    "recovery_notice": null,
+    "separation": {
+      "available": false,
+      "detail": "Falta preparar el separador local",
+      "name": "Separación de voz",
+      "path": ""
+    },
+    "tablature": {
+      "available": false,
+      "detail": "Elige la carpeta del motor local de tablaturas en Ajustes.",
+      "name": "Tablaturas experimentales",
+      "path": ""
+    },
+    "tools": [
+      {
+        "available": true,
+        "detail": "Disponible en disco",
+        "name": "FFmpeg",
+        "path": "C:\\Users\\rodri\\AppData\\Local\\Microsoft\\WinGet\\Links\\ffmpeg.exe"
+      },
+      {
+        "available": true,
+        "detail": "Disponible en disco",
+        "name": "FFprobe",
+        "path": "C:\\Users\\rodri\\AppData\\Local\\Microsoft\\WinGet\\Links\\ffprobe.exe"
+      },
+      {
+        "available": true,
+        "detail": "Disponible en disco",
+        "name": "Whisper",
+        "path": "D:\\mis-acordes\\.local\\public-verification-1796350124088\\extracted\\win32-x64\\runtime\\whisper/Release\\whisper-cli.exe"
+      },
+      {
+        "available": true,
+        "detail": "Disponible en disco",
+        "name": "yt-dlp",
+        "path": "C:\\Users\\rodri\\AppData\\Local\\Programs\\Python\\Python313\\Scripts\\yt-dlp.exe"
+      },
+      {
+        "available": true,
+        "detail": "Disponible en disco",
+        "name": "Deno",
+        "path": "C:\\Users\\rodri\\.deno\\bin\\deno.exe"
+      }
+    ]
+  },
+  "whisperVersion": "whisper.cpp version: 1.9.6",
+  "modelSha256": "1be3a9b2063867b937e64e2ec7483364a79917e157fa98c5d94b5c1fffea987b",
+  "sampleUrl": "https://raw.githubusercontent.com/ggml-org/whisper.cpp/b5907/samples/jfk.wav",
+  "sampleSha256": "59dfb9a4acb36fe2a2affc14bacbee2920ff435cb13cc314a08c13f66ba7860e",
+  "songId": "f7584602-19f4-4037-8a14-37bbcdd05832",
+  "durationMs": 11000,
+  "analysisElapsedMs": 3080,
+  "threads": 8,
+  "transcriptionThreadLimit": null,
+  "lyricSegments": 1,
+  "timedWords": 22,
+  "transcript": "And so my fellow Americans, ask not what your country can do for you, ask what you can do for your country."
+}

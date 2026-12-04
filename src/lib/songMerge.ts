@@ -14,5 +14,17 @@ export function mergeSong(
     ...content,
     practice: practice.practice,
     practice_revision: practice.practice_revision,
+    ...((incoming.tablature_revision ?? 0) >
+      (current.tablature_revision ?? 0) ||
+    ((incoming.tablature_revision ?? 0) === (current.tablature_revision ?? 0) &&
+      incoming.revision >= current.revision)
+      ? {
+          tablature: incoming.tablature,
+          tablature_revision: incoming.tablature_revision,
+        }
+      : {
+          tablature: current.tablature,
+          tablature_revision: current.tablature_revision,
+        }),
   };
 }

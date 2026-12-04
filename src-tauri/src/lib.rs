@@ -5,6 +5,10 @@ use std::{
     sync::{Arc, Mutex},
 };
 use tauri::{Emitter, Manager, State};
+#[cfg(any(target_os = "windows", target_os = "linux"))]
+mod microphone;
+mod updates;
+use updates::{check_app_updates, download_app_update, get_update_status, open_update_folder};
 
 type AppService = Arc<Service>;
 type CloseGuard = Mutex<ClosePhase>;
@@ -103,6 +107,83 @@ fn prepare_stems(
         });
     });
     Ok(queued)
+}
+
+#[tauri::command]
+fn generate_tablature(
+    id: String,
+    expected_revision: u64,
+    start_ms: Option<u64>,
+    end_ms: Option<u64>,
+    app: tauri::AppHandle,
+    service: State<'_, AppService>,
+) -> Reply<Progress> {
+    let range = match (start_ms, end_ms) {
+        (None, None) => None,
+        (Some(a), Some(b)) => Some((a, b)),
+        _ => return Err("Completa los dos límites A–B.".into()),
+    };
+    let song = service.store.load_song(&id).map_err(error)?;
+    if song.tablature_revision != expected_revision {
+        return Err("La tablatura cambió. Vuelve a abrirla.".into());
+    }
+    let settings = service.store.settings().map_err(error)?;
+    mis_acordes_core::tablature::validate_runtime(std::path::Path::new(&settings.tablature_path))
+        .map_err(error)?;
+    let queued = begin_job(&app, &service, &id)?;
+    let worker = service.inner().clone();
+    let job = queued.clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let _ = worker.run_tablature_job(&job.job_id, expected_revision, range, &|p| {
+            let _ = app.emit("analysis-progress", p);
+        });
+    });
+    Ok(queued)
+}
+#[tauri::command]
+fn save_tablature(
+    id: String,
+    expected_revision: u64,
+    content: mis_acordes_core::tablature::TabContent,
+    service: State<'_, AppService>,
+) -> Reply<SongDocument> {
+    service
+        .store
+        .save_tablature_edits(&id, expected_revision, content)
+        .map_err(error)
+}
+#[tauri::command]
+async fn get_tablature_audio(
+    id: String,
+    app: tauri::AppHandle,
+    service: State<'_, AppService>,
+) -> Reply<String> {
+    let service = service.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let path = service.tablature_audio(&id).map_err(error)?;
+        app.asset_protocol_scope()
+            .allow_file(&path)
+            .map_err(error)?;
+        Ok(path.to_string_lossy().into_owned())
+    })
+    .await
+    .map_err(error)?
+}
+#[tauri::command]
+async fn export_tablature(
+    id: String,
+    format: String,
+    destination: String,
+    service: State<'_, AppService>,
+) -> Reply<()> {
+    let service = service.inner().clone();
+    tauri::async_runtime::spawn_blocking(move || {
+        let song = service.store.load_song(&id).map_err(error)?;
+        mis_acordes_core::tablature::export_document(&song, &format, &PathBuf::from(destination))
+            .map_err(error)
+    })
+    .await
+    .map_err(error)?
 }
 #[tauri::command]
 async fn get_stem_tracks(
@@ -273,13 +354,14 @@ async fn export_song(
     id: String,
     format: String,
     destination: String,
+    piano: Option<bool>,
     service: State<'_, AppService>,
 ) -> Reply<()> {
     let service = service.inner().clone();
     tauri::async_runtime::spawn_blocking(move || {
         service
             .store
-            .export(&id, &format, &PathBuf::from(destination))
+            .export_for_instrument(&id, &format, &PathBuf::from(destination), piano.unwrap_or(false))
             .map_err(error)
     })
     .await
@@ -288,6 +370,26 @@ async fn export_song(
 
 pub fn run() {
     let builder = tauri::Builder::default();
+    // The tuner requests capture only after its explicit microphone action.
+    // Handle this permission in the local app rather than waiting on browser UI
+    // that WebKitGTK/WebView2 may not surface in an embedded window.
+    #[cfg(any(target_os = "windows", target_os = "linux"))]
+    let builder = builder.on_permission_request(|view, kind| {
+        use tauri::webview::{PermissionKind, PermissionResponse};
+        let allowed = view.url().is_ok_and(|url| {
+            microphone::allow_microphone(
+                view.label(),
+                &url,
+                matches!(kind, PermissionKind::Microphone),
+                cfg!(debug_assertions),
+            )
+        });
+        if allowed {
+            PermissionResponse::Allow
+        } else {
+            PermissionResponse::Default
+        }
+    });
     #[cfg(target_os = "macos")]
     let builder = builder
         .menu(guarded_macos_menu)
@@ -323,15 +425,24 @@ pub fn run() {
                         bundled
                     }
                 });
+            app.manage(Arc::new(updates::Updater::new(&root)));
             app.manage(Arc::new(Service::new(&root, &runtime)?));
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            check_app_updates,
+            download_app_update,
+            get_update_status,
+            open_update_folder,
             get_bootstrap,
             import_file,
             import_youtube,
             get_song,
             save_practice,
+            generate_tablature,
+            save_tablature,
+            get_tablature_audio,
+            export_tablature,
             estimate_tempo,
             prepare_stems,
             get_stem_tracks,

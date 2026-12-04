@@ -78,6 +78,29 @@ button svg {
   border-bottom: 1px solid var(--line);
   background: #f6f7f8;
 }
+.app-shell:has(> .update-banner) {
+  grid-template-rows: 58px auto minmax(0, 1fr);
+}
+.app-shell:has(> .update-banner) > .sidebar,
+.app-shell:has(> .update-banner) > .main-content {
+  grid-row: 3;
+}
+.update-banner {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  background: #edf4ff;
+  color: #174684;
+  border-bottom: 1px solid #bdd3f2;
+  font-size: 14px;
+}
+.update-banner-copy { flex: 1; min-width: 0; }
+.update-banner-copy p { margin-top: 3px; line-height: 1.45; }
+.update-banner progress { display: block; margin-top: 7px; width: min(100%, 420px); height: 7px; accent-color: var(--blue); }
+.update-percent { font-variant-numeric: tabular-nums; min-width: 42px; text-align: right; }
+.update-settings-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .app-title {
   display: flex;
   align-items: center;
@@ -754,7 +777,7 @@ button svg {
   text-decoration: underline dotted #b58123;
   text-underline-offset: 4px;
 }
-.export-format {
+.song-heading-actions .export-format {
   width: 88px;
   min-width: 0;
   font-size: 14px;

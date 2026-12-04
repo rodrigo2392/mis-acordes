@@ -411,7 +411,7 @@ try {
       }),
     },
   ];
-  const seed = await invoke("save_edits", {
+  let seed = await invoke("save_edits", {
     id,
     expectedRevision: raw.revision,
     edits: {
@@ -441,6 +441,151 @@ try {
   await openSong();
   assert.equal(await panel.evaluate((details) => details.open), false);
   assert.equal(await page.getByRole("tab").count(), 0);
+  const down = button("Bajar todos los acordes un semitono");
+  const up = button("Subir todos los acordes un semitono");
+  const resetTone = button("Restablecer transposición");
+  const shift = page.getByRole("status", {
+    name: "Transposición actual",
+    exact: true,
+  });
+  assert.equal(
+    await up.isVisible(),
+    true,
+    "Transponer debe estar visible sin abrir Herramientas",
+  );
+  assert.equal(await resetTone.isDisabled(), true);
+  const sheetLabels = () =>
+    page
+      .locator(".chord-sheet button[data-chord]")
+      .evaluateAll((elements) =>
+        elements.map((element) => element.dataset.chord),
+      );
+  const source = await page.locator("audio").getAttribute("src");
+  await up.focus();
+  await page.keyboard.press("Enter");
+  assert.equal(
+    await up.evaluate((element) => element === document.activeElement),
+    true,
+  );
+  assert.deepEqual(await sheetLabels(), ["C#", "Fm", "F#", "F#m"]);
+  assert.equal(await shift.textContent(), "+1 semitono");
+  await button("Secuencia").click();
+  assert.deepEqual(
+    await page
+      .locator(".sequence-row[data-chord]")
+      .evaluateAll((elements) =>
+        elements.map((element) => element.dataset.chord),
+      ),
+    ["C#", "Fm", "F#", "F#m"],
+  );
+  await seek(0);
+  assert.equal(
+    await page.locator(".current-chord").getAttribute("data-chord"),
+    "C#",
+  );
+  await page.locator('.chord-sheet button[data-chord="C#"]').hover();
+  await page
+    .getByRole("tooltip", { name: "Cómo tocar C#", exact: true })
+    .waitFor();
+  await page.mouse.move(1, 1);
+  await button("Secuencia").click();
+  await down.click();
+  await down.click();
+  assert.deepEqual(await sheetLabels(), ["B", "D#m", "E", "Em"]);
+  assert.equal(await shift.textContent(), "-1 semitono");
+  await resetTone.click();
+  assert.deepEqual(await sheetLabels(), ["C", "Em", "F", "Fm"]);
+  for (let index = 0; index < 12; index++) await up.click();
+  assert.equal(await up.isDisabled(), true);
+  assert.equal(await shift.textContent(), "+12 semitonos");
+  assert.deepEqual(await sheetLabels(), ["C", "Em", "F", "Fm"]);
+  await resetTone.click();
+  for (let index = 0; index < 12; index++) await down.click();
+  assert.equal(await down.isDisabled(), true);
+  assert.equal(await shift.textContent(), "-12 semitonos");
+  await resetTone.click();
+  assert.deepEqual(await getSong(), seed);
+  await up.click();
+  await play.click();
+  await up.click();
+  assert.equal((await master()).paused, false);
+  assert.equal((await master()).rate, 1);
+  assert.equal(await page.locator("audio").getAttribute("src"), source);
+  await pause.click();
+  await page.evaluate(() => {
+    const original = window.fetch.bind(window);
+    window.__transposeSaveFetch = original;
+    window.fetch = async (input, options) => {
+      const command = decodeURIComponent(
+        new URL(
+          typeof input === "string"
+            ? input
+            : input instanceof URL
+              ? input.href
+              : input.url,
+        ).pathname.slice(1),
+      );
+      return command === "save_practice"
+        ? new Response(
+            JSON.stringify("No se pudo guardar el tono de prueba."),
+            {
+              headers: {
+                "content-type": "application/json",
+                "Tauri-Response": "error",
+              },
+            },
+          )
+        : original(input, options);
+    };
+  });
+  await save.click();
+  await page
+    .getByRole("alert")
+    .filter({ hasText: "No se pudo guardar el tono de prueba." })
+    .waitFor();
+  assert.equal(await panel.evaluate((details) => details.open), false);
+  assert.equal(await shift.textContent(), "+2 semitonos");
+  assert.deepEqual(await getSong(), seed);
+  await page.evaluate(() => {
+    window.fetch = window.__transposeSaveFetch;
+    delete window.__transposeSaveFetch;
+  });
+  await save.click();
+  await save.waitFor({ state: "hidden" });
+  assert.equal(await panel.evaluate((details) => details.open), false);
+  const quickSaved = await getSong();
+  assert.equal(quickSaved.practice.transpose, 2);
+  assert.deepEqual(quickSaved.edits, seed.edits);
+  assert.deepEqual(quickSaved.chords, seed.chords);
+  assert.deepEqual(quickSaved.analysis, seed.analysis);
+  await page.reload();
+  await captureJobs();
+  await openSong();
+  assert.equal(await shift.textContent(), "+2 semitonos");
+  assert.deepEqual(await sheetLabels(), ["D", "F#m", "G", "Gm"]);
+  await screen("00-transposicion-directa");
+  await page.setViewportSize({ width: 980, height: 780 });
+  await up.click();
+  await save.waitFor();
+  const bar = page.getByRole("group", {
+    name: "Transponer acordes",
+    exact: true,
+  });
+  assert.equal(
+    await bar.evaluate((element) => element.scrollWidth <= element.clientWidth),
+    true,
+  );
+  await screen("00-transposicion-980");
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await resetTone.click();
+  await save.click();
+  await save.waitFor({ state: "hidden" });
+  seed = await getSong();
+  assert.equal(seed.practice.transpose, 0);
+  assert.deepEqual(seed.edits, quickSaved.edits);
+  test(
+    "Transposición directa con Herramientas cerrado: ambos sentidos, límites, vistas, teclado, audio y guardado/reapertura",
+  );
   await screen("01-hoja");
   await panel.locator("summary").focus();
   await page.keyboard.press("Enter");
@@ -528,8 +673,17 @@ try {
   await seek(0);
   await page.locator('.chord-sheet button[data-chord="C"]').waitFor();
   await combo("Transposición").selectOption("2");
+  assert.equal(await shift.textContent(), "+2 semitonos");
   await page.locator('.chord-sheet button[data-chord="D"]').waitFor();
   await combo("Cejilla").selectOption("1");
+  await up.click();
+  assert.equal(await combo("Transposición").inputValue(), "3");
+  await page.locator('.chord-sheet button[data-chord="D"]').waitFor();
+  await resetTone.click();
+  assert.equal(await combo("Cejilla").inputValue(), "1");
+  assert.equal(await combo("Transposición").inputValue(), "0");
+  await page.locator('.chord-sheet button[data-chord="B"]').waitFor();
+  await combo("Transposición").selectOption("2");
   const transposed = page.locator('.chord-sheet button[data-chord="C#"]');
   await transposed.waitFor();
   await transposed.hover();
@@ -542,7 +696,7 @@ try {
   await button("Editar resultado").click();
   assert.equal(await text("Acorde 1").inputValue(), "C");
   await button("Acompañamiento").click();
-  await save.waitFor({ state: "hidden" });
+  await save.waitFor();
   await openPanel("Tono");
   await save.waitFor();
   assert.deepEqual(await getSong(), seed);

@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-02",
+  "status": "custom-tuning-development-verified-release-held",
+  "executable": "D:\\mis-acordes\\.local\\tuner-verification\\mis-acordes.exe",
+  "sha256": "6698A0762DD5F0E2E16B84435B227BE04B07DF53D643EC44AD9CA32AF7F90875",
+  "frontendTests": 151,
+  "tunerTests": 31,
+  "tunerNativeChecks": 14,
+  "appNativeChecks": 34,
+  "chordBankChecks": 11,
+  "regressionBuildSha256": "AA0A0672AEA7D3712F34640FB87DD2CE55B975344A87DC4206F74B361D900571",
+  "regressionBuildNote": "Principal y banco verificados en la integración de notas por cuerda. Después solo se compactaron estilos propios del diálogo y su texto de ayuda; el afinador completo se repitió sobre el binario final.",
+  "preferenceStorage": "localStorage con seis notas absolutas validadas; no cambia canciones",
+  "noteRange": "G#1–B5, A4=440 Hz",
+  "screenshots": "D:\\mis-acordes\\test-results\\tuner-1796268682349",
+  "evidence": [
+    "guitar-tuner-custom-windows.json",
+    "guitar-tuner-custom-native-windows.json",
+    "guitar-tuner-custom-chord-bank-windows.json"
+  ],
+  "releaseUpdated": false,
+  "releaseSha256": "663924D2D1FCF152F3610D43424384D9ECE9B324FCE3811888E07CAA8F0AF260",
+  "limits": [
+    "Captura nativa con WAV de prueba y MediaStream; sin prueba acústica de guitarra física.",
+    "Windows verificado; Linux/macOS no ejecutados en este host.",
+    "Rust, empaquetado y práctica no se repitieron: esta ampliación solo cambia el afinador TypeScript/React/CSS. Evidencia de la etapa anterior en guitar-tuner-checks.json."
+  ]
+}

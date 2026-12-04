@@ -1,25 +1,31 @@
 {
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "passed": true,
+  "deliveryStatus": "complete",
   "executable": "D:\\mis-acordes\\release\\win32-x64\\Mis Acordes.exe",
-  "sha256": "663924D2D1FCF152F3610D43424384D9ECE9B324FCE3811888E07CAA8F0AF260",
-  "frontendTests": 116,
-  "rustTests": 64,
+  "sha256": "30F7203DA99C4EA632632C6E1B0C23314BAD96AE484575CE5D949120157A7D2D",
+  "buildCommand": "npm run desktop:release",
+  "frontendTests": 190,
+  "rustTests": 83,
+  "rustIgnoredByDefault": 13,
   "packagingTests": 17,
-  "separatorPythonTests": 9,
-  "separatorRuntimeTests": 5,
-  "nativeChecks": 35,
-  "chordBankChecks": 11,
-  "nativeEvidence": "docs/verification/publication-native-windows.json",
-  "chordBankEvidence": "docs/verification/publication-chord-bank-windows.json",
-  "comparisonEvidence": "docs/verification/local-separation-comparison.json",
-  "accuracyImprovementDemonstrated": false,
-  "separationDefaultEnabled": false,
-  "separatorEngine": "htdemucs-4.1.0-cpu-v2",
+  "sourceCommit": "7ae502804b87c576ccba911fb8711f7fd754d7ee",
+  "sourceIncludesUncommittedIntegratedChanges": true,
   "releaseDirectories": [
     "win32-x64"
   ],
-  "archivedPreviousReleases": "D:\\mis-acordes\\.local\\retired-releases\\2026-12-01",
+  "includedNewFeatures": [
+    "automatic-GitHub-verified-downloads-and-banner",
+    "microphone-guitar-tuner-with-custom-note-per-string",
+    "experimental-local-solo-tablatures-and-editing",
+    "exact-microphone-selection-and-native-permission-with-input-level",
+    "visible-live-tuner-needle-and-off-scale-indication",
+    "guitar-piano-instrument-selector",
+    "direct-song-transposition-controls"
+  ],
+  "githubPublished": false,
+  "userLibraryModified": false,
+  "previousReleaseSha256": "A3B1C1C98D86A549AC121720FF5FBEA0763E784E61CA271468F5554D78E3935B",
   "includes": [
     "optional-offline-source-separation",
     "guitar-chord-bank",
@@ -38,19 +44,137 @@
     "local-streaming-stem-mixer",
     "uncertain-chord-review",
     "section-markers",
-    "native-PDF-ChordPro-exports"
+    "native-PDF-ChordPro-exports",
+    "automatic-GitHub-verified-downloads-and-banner",
+    "microphone-guitar-tuner-with-custom-note-per-string",
+    "experimental-local-solo-tablatures-and-editing",
+    "guitar-piano-instrument-selector",
+    "synchronized-piano-keyboard-and-spanish-notes",
+    "instrument-aware-capo-and-guide-exports",
+    "visible-guide-transpose-controls",
+    "direct-song-transposition-controls"
   ],
-  "sourceCommit": "0b2c2ec8286c101ee5c4acb13788902b32cb8879",
-  "deliveryStatus": "complete",
-  "practiceChecks": 16,
-  "realSeparatorTargetedTests": 13,
-  "separatorPythonProvenance": "9 tests previously verified; Python helper unchanged by practice suite",
-  "practiceEvidence": "docs/verification/publication-practice-windows.json",
-  "observedExternalRequests": 0,
-  "observedJavaScriptErrors": 0,
+  "nativeCheckCounts": {
+    "native": 36,
+    "chordBank": 11,
+    "practice": 17,
+    "tuner": 19,
+    "updates": 8,
+    "piano": 6,
+    "tablature": 12
+  },
+  "totalNativeChecks": 109.0,
+  "nativeEvidenceFiles": {
+    "native": "docs/verification/v0.2.0-native-windows.json",
+    "chordBank": "docs/verification/v0.2.0-chordBank-windows.json",
+    "practice": "docs/verification/v0.2.0-practice-windows.json",
+    "tuner": "docs/verification/v0.2.0-tuner-windows.json",
+    "updates": "docs/verification/v0.2.0-updates-windows.json",
+    "piano": "docs/verification/v0.2.0-piano-windows.json",
+    "tablature": "docs/verification/v0.2.0-tablature-windows.json"
+  },
+  "nativeChecks": 36,
+  "chordBankChecks": 11,
+  "practiceChecks": 17,
   "bundledResourcesVerified": true,
   "nativePlatformsTested": [
     "Windows"
   ],
-  "nativeFixtureScope": "35 bundled checks on synthetic fixtures; private song and YouTube-cache checks are opt-in and were not rerun in this publication pass"
+  "observedJavaScriptErrors": 0,
+  "observedUnexpectedExternalRequests": 0,
+  "networkVerificationScope": "Current native, bank, practice and Piano runs used isolated libraries and bundled local resources, with no unexpected external requests.",
+  "optionalTests": "13 external/fixture-dependent Rust tests ignored by default. Actual local FFmpeg, Spanish Whisper, Demucs and cancellation were exercised by the current native and practice runs.",
+  "tunerVerificationScope": "Specialized tuner evidence is retained from the preceding release in priorFeatureVerification. No calibrated physical acoustic guitar test.",
+  "embeddedFrontendAsset": "index-BccQuBS1.js",
+  "integratedSourceHashes": {
+    "src/App.tsx": "4B0099B09BBBEBE2AF943B2F87F099348AF2987943E5BF8E462FB671381EDE41",
+    "src/components/SettingsDialog.tsx": "0859FF0734C1D707C0B6C77B20883D0EB66A4F070C45025EC60FD58E9F29A8DA",
+    "src/components/SongWorkspace.tsx": "E279E2CB7CE8A4D68539EBD4B0208E29BDB6F752D42A1D12F5661BC00A38D6CD",
+    "src/components/TunerDialog.tsx": "D0659C2D66C143345A732F514207B468C797AD68C77E68DAC9F4B9EA4CB9370D",
+    "src/components/TablaturePanel.tsx": "354AA3192135D2947285C8E26EA59EDAF7DC2CD5FF55162E9F661743AC19A203",
+    "src/components/UpdateBanner.tsx": "981A449FB0DF57DFBCB315DF969494F869BCE514AC1EE86371F47E5DD2C4BEAB",
+    "src/components/useUpdates.ts": "19113902159DE645CC07F84C50719EE2D001B22410F550592E1716C8C7B10EDF",
+    "src/lib/ipc.ts": "F842D02FA54233EF024A32173191DB438D631F39107A31498DD922D0050BC0E1",
+    "crates/core/src/model.rs": "E877660E9D622E89E9A4A1D769441EDBA94C4AAC4B479903A41392DA39CC9426",
+    "crates/core/src/service.rs": "E229E83101D47F70379A6AD4D1FDFF62DF8A1226C25DF726BD838EA165BADDA8",
+    "crates/core/src/store.rs": "F044B5FBA31E1F336079CC8DE69C378BEEBFE8F951A16214D602E1FF3B043D51",
+    "crates/core/src/tablature.rs": "7330E8DFBCBF4615CF6E9E60EC48A15248C4D6B9B735242C230888046FBE2704",
+    "crates/core/src/updates.rs": "0D791A4E71B26561ACE66B8353A01B3CF04587DA3CC420DC0D298D09C4DFEDB9",
+    "src-tauri/src/lib.rs": "547DB5E6DFD2321FCEDAE2B4AF3D733FC5006333547BD015D1FE184812A4BDD3",
+    "src-tauri/src/updates.rs": "0366321E05D1795107C64AFCBF0D546DF0F3DA20AC82DA87B47FBE72101DF531",
+    "Cargo.lock": "CE57C1969F1F07418160F7587D49B5ABB913E7F0F59017881D8C731191CB4A7B",
+    "src/lib/tunerMicrophone.ts": "9E60E9E039D296CE4BB0AA370190D5D4C5F49B2ED4C93D1E2445013C3BDB7218",
+    "src/lib/microphoneInputs.ts": "8D2B319555E0353B014556703985BD5B357A7C9E6F6D7336AE2B064C3E5144DC",
+    "src/components/useMicrophoneInputs.ts": "B6B7ADEF8C12216505C9B691FBADFA5E7BD68C02D6CDF278E58CFD2D9FE0988E",
+    "src-tauri/src/microphone.rs": "523EC891875C89BA99956F256C70F131AF217B39A87C8BE88DE5CDD7D5CFBB91",
+    "src/tuner.css": "1FCB947E7DB2E3FC305756B625D048179A2D4037432D7F54E5DA53A9881C9BE9",
+    "scripts/verify-tuner.mjs": "A718B5DB028F3D0C1CA3A77B0C5186C8AF0473C9B5B20C95C4E8109F6FEC43CA",
+    "src/lib/pianoChords.ts": "CAD5A48625C7E98FA37E0B09C96E102B5673BC329151A0F0D9CC27DB33B59F79",
+    "src/lib/instrument.ts": "F4340A94C9964BA411A6899587C87197695D68E2908694C13322D4EF81824471",
+    "src/lib/transpose.ts": "316BB9D684B7F27D8E2340F69987EA78657A1F0046A297F8BB29DE4C259ACD7A",
+    "src/components/PianoDiagram.tsx": "A0647F2CACCE3ABFABEB5915449BEAA484B78888293D28A8B91C14F949D624ED",
+    "src/components/PianoChordGuide.tsx": "E2D42895E5DBEEE1182D039C544A186AC2C46289412BA0CB70954C96484E0AB7",
+    "src/components/InstrumentSelect.tsx": "B10972ED74C7F2BB389252613D8A49B88929D4C73472E209A1FD732082458366",
+    "src/components/ChordBankDialog.tsx": "FCFF9C58AA111D49E620E04DFF07195E1A98805F139B02D96D3EBB8E7B1EA070",
+    "src/components/SongChordDiagrams.tsx": "9418B3203C9A240A6ADE89413B41EEDCC0D6C44E125485B11530D6736EDF2143",
+    "src/components/useChordPreview.tsx": "58B269683A05E458AEFFC8234D43C6933A9229C8C7852322F938A5D5D4340056",
+    "src/components/PracticeTools.tsx": "AC864F9FD5EE678C3CECB5ECD8604FD4CA9A8F416C2C901F1650E6F92DD096CA",
+    "src/practice.css": "8F19CF437869CD18AE8292B08420B16A37E72A5AA4B6849BC187149BC00543F5",
+    "src/chords.css": "A6F10CA110F08FC608B97329523C61ACC31ABCDFA2C6F8AA7202E54C3ADFAFB6",
+    "src/styles.css": "12623311A63B2171407A72EA5F72D1E58CEF5601A56827B3372DF1DA2DA3E30B",
+    "crates/core/src/notation.rs": "5CDC0F625CA18BBA8847B4EEF7F9F4352973FEF9AA9BEF2AE533BB967063D056",
+    "scripts/verify-piano.mjs": "079B7CA994312D8923B1B990C1DB1812D4F6CA9C7BB2E4F046DDEAB86C1C6D36"
+  },
+  "bundledResourceManifestsAndModel": {
+    "runtime/tablature/manifest.json": {
+      "bytes": 1164,
+      "sha256": "7BBCEFE912BB5AF5BC427DA61D21C3FAF95FFF67A7CE550E34FF1A323FF17847"
+    },
+    "runtime/separator/manifest.json": {
+      "bytes": 766,
+      "sha256": "19DC8CA01C29665BCA9B0F3DB0F544BA6858865A6E6C4FAEF4C93474829774C9"
+    },
+    "models/ggml-small.bin": {
+      "bytes": 487601967,
+      "sha256": "1BE3A9B2063867B937E64E2EC7483364A79917E157FA98C5D94B5C1FFFEA987B"
+    }
+  },
+  "microphoneInputEvidence": "docs/verification/microphone-inputs-windows.json",
+  "tunerNeedleEvidence": "docs/verification/tuner-needle-windows.json",
+  "pianoChecks": 6,
+  "priorFeatureVerification": {
+    "sha256": "E1236794A66AD5A739CBFDACD501E9884F4263D38D72DF7FA87ADC2D2C8C4850",
+    "counts": {
+      "tuner": 19,
+      "updates": 8,
+      "tablature": 12
+    },
+    "evidence": {
+      "tuner": "docs/verification/guitar-tuner-release-windows.json",
+      "updates": "docs/verification/updates-release-windows.json",
+      "tablature": "docs/verification/tablature-release-windows.json"
+    },
+    "scope": "Retained evidence from the preceding release; these specialized native runs were not repeated for the Piano change. All integrated source was compiled together; current frontend, Rust, packaging, native, bank, practice and Piano checks passed."
+  },
+  "pianoReview": {
+    "independentReview": true,
+    "unresolvedFindings": [],
+    "fixed": [
+      "Spaced slash-bass symbols transpose consistently in TypeScript and Rust",
+      "Piano aliases produce a single active card",
+      "Exact bank result and detail share spelling and bass",
+      "Compact player preserves reading space; export selector keeps its intended width"
+    ],
+    "screenshotsReviewed": [
+      "01-piano-bank.png",
+      "02-piano-song.png",
+      "03-piano-compact.png"
+    ]
+  },
+  "transpositionVerification": "docs/verification/transposition-release-windows.json",
+  "version": "0.2.0",
+  "tunerChecks": 19,
+  "updateChecks": 8,
+  "tablatureChecks": 12,
+  "publicArchiveVerification": "docs/verification/v0.2.0-public-windows.json"
 }

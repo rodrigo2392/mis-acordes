@@ -6,13 +6,21 @@ import {
   findGuitarChord,
 } from "../lib/guitarChords";
 import { ChordDiagram } from "./ChordDiagram";
+import type { Instrument } from "../lib/instrument";
+import { findPianoChord } from "../lib/pianoChords";
+import { PianoDiagram } from "./PianoDiagram";
+import { InstrumentSelect } from "./InstrumentSelect";
 
 export function ChordBankDialog({
   initialLabel,
   onClose,
+  instrument = "guitar",
+  onInstrumentChange,
 }: {
   initialLabel?: string;
   onClose: () => void;
+  instrument?: Instrument;
+  onInstrumentChange?: (instrument: Instrument) => void;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const searchInput = useRef<HTMLInputElement>(null);
@@ -21,20 +29,23 @@ export function ChordBankDialog({
   const [quality, setQuality] = useState("");
   const [selectedId, setSelectedId] = useState(initial?.id ?? "C");
   const [position, setPosition] = useState(0);
-  const exact = findGuitarChord(query);
+  const exact =
+    instrument === "piano" ? findPianoChord(query) : findGuitarChord(query);
   const search = query.trim().toLocaleLowerCase();
   const results = GUITAR_CHORDS.filter(
     (c) =>
       (!quality || c.quality === quality) &&
       (!search ||
         (exact
-          ? c.id === exact.id
+          ? c.id === exact.id.split("/")[0]
           : c.name.toLocaleLowerCase().includes(search))),
   );
   const selected = results.find((c) => c.id === selectedId) ?? results[0];
   const selectedPosition = selected
     ? Math.min(position, selected.voicings.length - 1)
     : 0;
+  const pianoLabel = exact ? query.trim() : (selected?.label ?? "");
+  const piano = instrument === "piano" ? findPianoChord(pianoLabel) : undefined;
   useEffect(() => {
     const previous = document.activeElement;
     const element = dialog.current;
@@ -50,6 +61,7 @@ export function ChordBankDialog({
     <dialog
       ref={dialog}
       className="chord-bank-dialog"
+      data-instrument={instrument}
       aria-labelledby="chord-bank-heading"
       onCancel={(e) => {
         e.preventDefault();
@@ -95,8 +107,16 @@ export function ChordBankDialog({
           <X size={21} />
         </button>
       </header>
+      {onInstrumentChange && (
+        <InstrumentSelect
+          instrument={instrument}
+          onChange={onInstrumentChange}
+        />
+      )}
       <p className="chord-bank-tuning">
-        Guitarra · Afinación estándar: Mi La Re Sol Si Mi
+        {instrument === "piano"
+          ? "Piano · Teclas iluminadas y notas del acorde"
+          : "Guitarra · Afinación estándar: Mi La Re Sol Si Mi"}
       </p>
       <div className="chord-bank-filters">
         <label className="search-field">
@@ -155,7 +175,17 @@ export function ChordBankDialog({
                   setPosition(0);
                 }}
               >
-                <ChordDiagram label={chord.label} voicing={chord.voicings[0]} />
+                {instrument === "piano" ? (
+                  <PianoDiagram
+                    label={exact && piano ? pianoLabel : chord.label}
+                    chord={exact && piano ? piano : findPianoChord(chord.label)!}
+                  />
+                ) : (
+                  <ChordDiagram
+                    label={chord.label}
+                    voicing={chord.voicings[0]}
+                  />
+                )}
               </button>
             ))
           ) : (
@@ -171,48 +201,73 @@ export function ChordBankDialog({
             aria-live="polite"
           >
             <h3>{selected.name}</h3>
-            <ChordDiagram
-              label={selected.label}
-              voicing={selected.voicings[selectedPosition]}
-            />
-            <div className="chord-position-controls">
-              <button
-                className="button small"
-                aria-label="Posición anterior"
-                disabled={selectedPosition === 0}
-                onClick={() => setPosition(selectedPosition - 1)}
-              >
-                Anterior
-              </button>
-              <span>
-                {selectedPosition + 1} / {selected.voicings.length}
-              </span>
-              <button
-                className="button small"
-                aria-label="Posición siguiente"
-                disabled={selectedPosition === selected.voicings.length - 1}
-                onClick={() => setPosition(selectedPosition + 1)}
-              >
-                Siguiente
-              </button>
-            </div>
-            <p className="chord-position-caption">
-              Posición {selectedPosition + 1} de {selected.voicings.length}
-            </p>
-            <div className="chord-diagram-key">
-              <p>
-                <b>○</b> Al aire <b>×</b> No tocar
-              </p>
-              <p>
-                1 índice · 2 medio
-                <br />3 anular · 4 meñique
-              </p>
-              <p>
-                La línea gruesa une la cejilla.
-                <br />
-                La cuerda más grave va a la izquierda.
-              </p>
-            </div>
+            {piano ? (
+              <>
+                <PianoDiagram label={pianoLabel} chord={piano} />
+                <div className="piano-hands">
+                  <p>
+                    <span>Mano izquierda</span>
+                    <strong>{piano.bass.name}</strong>
+                    <small>Bajo</small>
+                  </p>
+                  <p>
+                    <span>Mano derecha</span>
+                    <strong>
+                      {piano.notes.map((note) => note.name).join(" · ")}
+                    </strong>
+                    <small>Acorde</small>
+                  </p>
+                </div>
+                <p className="chord-position-caption">
+                  El bajo se toca más grave, a la izquierda del acorde.
+                </p>
+              </>
+            ) : (
+              <>
+                <ChordDiagram
+                  label={selected.label}
+                  voicing={selected.voicings[selectedPosition]}
+                />
+                <div className="chord-position-controls">
+                  <button
+                    className="button small"
+                    aria-label="Posición anterior"
+                    disabled={selectedPosition === 0}
+                    onClick={() => setPosition(selectedPosition - 1)}
+                  >
+                    Anterior
+                  </button>
+                  <span>
+                    {selectedPosition + 1} / {selected.voicings.length}
+                  </span>
+                  <button
+                    className="button small"
+                    aria-label="Posición siguiente"
+                    disabled={selectedPosition === selected.voicings.length - 1}
+                    onClick={() => setPosition(selectedPosition + 1)}
+                  >
+                    Siguiente
+                  </button>
+                </div>
+                <p className="chord-position-caption">
+                  Posición {selectedPosition + 1} de {selected.voicings.length}
+                </p>
+                <div className="chord-diagram-key">
+                  <p>
+                    <b>○</b> Al aire <b>×</b> No tocar
+                  </p>
+                  <p>
+                    1 índice · 2 medio
+                    <br />3 anular · 4 meñique
+                  </p>
+                  <p>
+                    La línea gruesa une la cejilla.
+                    <br />
+                    La cuerda más grave va a la izquierda.
+                  </p>
+                </div>
+              </>
+            )}
           </section>
         )}
       </div>

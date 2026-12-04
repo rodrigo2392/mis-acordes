@@ -95,7 +95,10 @@ En **Ajustes** puedes elegir los ejecutables locales e importar modelos desde di
 - Leer frases completas con los acordes encima de las palabras: un cambio de acorde no corta el renglón y un acorde sostenido no se repite al empezar otra frase. Se respetan estrofas, saltos, secciones y anclajes manuales; se ocultan repeticiones redundantes en la lectura.
 - Reproducir, buscar momentos y seguir una sola aparición del acorde actual en la hoja. El desplazamiento manual pausa el seguimiento; **Seguir** lo reanuda.
 - Consultar un banco local de **60 acordes de guitarra**, con posiciones alternativas, dedos y cejillas. Pasa el cursor sobre un acorde o enfócalo con el teclado para ver su diagrama.
+- Elegir **Guitarra o Piano**. Piano muestra el teclado del acorde actual, las notas en español y una guía de bajo para la mano izquierda; el banco y los diagramas usan el mismo instrumento. La elección se recuerda en este equipo. No requiere reanalizar canciones.
 - Corregir letra, acordes y tiempos, colocar un acorde sobre una palabra y recuperar revisiones del historial.
+
+La barra **Transponer acordes** permite bajar (**−**) o subir (**+**) todos los acordes un semitono a la vez, de −12 a +12. **Restablecer** vuelve a cero; **Guardar práctica** conserva el ajuste por canción. La hoja, la secuencia y los diagramas cambian juntos; el audio conserva su tono original. La cejilla y la preferencia de bemoles se ajustan en **Herramientas → Tono**.
 
 El panel **Herramientas** reúne siete tareas:
 
@@ -109,7 +112,13 @@ El panel **Herramientas** reúne siete tareas:
 | Secciones | Añadir marcas como Intro, Verso o Coro y saltar a ellas. |
 | Exportación | PDF, ChordPro y TXT como guías de lectura; JSON con análisis y ediciones originales. |
 
-**Guardar práctica** conserva por canción el bucle, tono, ritmo y secciones. Las exportaciones de guía aplican el tono y la cejilla elegidos; el JSON conserva los datos sin transponer.
+**Guardar práctica** conserva por canción el bucle, tono, ritmo y secciones. Las exportaciones de guía aplican la transposición y, en Guitarra, la cejilla elegida. Piano omite la cejilla sin borrarla de la práctica; el JSON conserva los datos sin transponer.
+
+Incluye **Tablaturas · experimental**, con detección local de solos, generación de notas, corrección manual persistente y exportación. Requiere un motor opcional preparado localmente; sus modelos se excluyen de los paquetes públicos. Consulta [uso, preparación y límites](docs/tablatures.md).
+
+Incluye también el **Afinador**, con selección de micrófono, medidor de entrada, nota y octava independientes para cada cuerda, preferencias locales y restauración de la afinación estándar. No necesita abrir una canción. Consulta [uso del afinador](docs/guitar-tuner.md).
+
+Incorpora **actualizaciones desde GitHub**: busca al abrir y cada seis horas, muestra un banner y descarga automáticamente el paquete de tu equipo con verificación SHA-256. En Ajustes puedes desactivar la descarga automática o buscar manualmente. «Sin conexión» pausa consultas y descargas. Los paquetes son portables: cuando termine, usa «Abrir carpeta», cierra Mis Acordes y extrae el paquete para actualizar. Consulta [detalles y pruebas](docs/updates.md).
 
 ## Separación opcional con Demucs
 

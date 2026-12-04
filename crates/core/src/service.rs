@@ -1,4 +1,4 @@
-use crate::{chords, lyrics, media, separation, tempo};
+use crate::{chords, lyrics, media, separation, tablature, tempo};
 use crate::{model::*, store::Store};
 use anyhow::{Context, Result};
 use std::{
@@ -75,6 +75,13 @@ impl Service {
             }
         }
         store.save_settings(&settings)?;
+        if settings.tablature_path.is_empty() || !Path::new(&settings.tablature_path).is_dir() {
+            let bundled = runtime.join("tablature");
+            if bundled.join("manifest.json").is_file() {
+                settings.tablature_path = bundled.to_string_lossy().into_owned();
+                store.save_settings(&settings)?;
+            }
+        }
         let pending = root.join("pending-job.json");
         let recovery_notice = recover_interrupted(&store, &pending);
         Ok(Self {
@@ -262,6 +269,104 @@ impl Service {
             Err(error) => emit(job.failure_stage(), 0.0, &format!("{error:#}")),
         }
         result
+    }
+
+    pub fn run_tablature_job(
+        &self,
+        job_id: &str,
+        expected: u64,
+        range: Option<(u64, u64)>,
+        callback: &dyn Fn(Progress),
+    ) -> Result<SongDocument> {
+        let job = self.claim_job(job_id)?;
+        let _release = JobRelease {
+            service: self,
+            id: job_id.into(),
+        };
+        let emit = |stage: &str, fraction: f32, message: &str| {
+            self.emit_progress(&job, stage, fraction, message, callback)
+        };
+        let result = (|| {
+            job.check_cancelled()?;
+            let song = self.store.load_song(&job.progress.song_id)?;
+            anyhow::ensure!(
+                song.tablature_revision == expected,
+                "La tablatura cambió antes de iniciar el análisis."
+            );
+            let playback = self.local_playback(&song)?;
+            let song_dir = playback
+                .parent()
+                .context("La canción no tiene una carpeta válida.")?;
+            let settings = self.store.settings()?;
+            emit(
+                "tablature",
+                0.1,
+                if range.is_some() {
+                    "Generando la tablatura del tramo A–B · CPU local"
+                } else {
+                    "Detectando solos y generando tablaturas · CPU local"
+                },
+            );
+            let mut prepared = tablature::prepare(
+                Path::new(&settings.tablature_path),
+                &playback,
+                song_dir,
+                range,
+                song.duration_ms,
+                settings.threads,
+                &job.cancel,
+            )?;
+            prepared.document.metadata["input_source_sha256"] =
+                song.analysis["source_sha256"].clone();
+            job.check_cancelled()?;
+            emit("saving", 0.95, "Guardando la tablatura experimental");
+            let target = song_dir.join(format!("tablature-{job_id}"));
+            let published = prepared.document.guitar_sha256.is_some();
+            if published {
+                anyhow::ensure!(!target.exists(), "La carpeta de guitarra ya existe.");
+                std::fs::rename(prepared.directory.path(), &target)?;
+                prepared.document.guitar_file = Some(format!("tablature-{job_id}/guitar.wav"));
+            }
+            let result = (|| {
+                job.check_cancelled()?;
+                self.store
+                    .save_tablature_analysis(&song.id, expected, prepared.document)
+            })();
+            if result.is_err() && published {
+                let _ = remove_owned_directory(song_dir, &target);
+            }
+            result
+        })();
+        match &result {
+            Ok(song) => emit(
+                "completed",
+                1.0,
+                if song
+                    .tablature
+                    .as_ref()
+                    .is_some_and(|d| d.original.regions.is_empty())
+                {
+                    "No se detectaron solos. Puedes elegir un tramo A–B."
+                } else {
+                    "Tablatura experimental guardada"
+                },
+            ),
+            Err(e) => emit(job.failure_stage(), 0.0, &format!("{e:#}")),
+        }
+        result
+    }
+    pub fn tablature_audio(&self, id: &str) -> Result<PathBuf> {
+        let song = self.store.load_song(id)?;
+        let doc = song
+            .tablature
+            .as_ref()
+            .context("Genera primero la tablatura.")?;
+        let playback = self.local_playback(&song)?;
+        anyhow::ensure!(
+            separation::file_hash(&playback)? == doc.source_sha256,
+            "La tablatura no corresponde al audio actual."
+        );
+        tablature::guitar_path(playback.parent().unwrap(), doc)
     }
 
     pub fn run_job(
@@ -709,6 +814,18 @@ impl Service {
                 .unwrap_or_else(|| "Modelo local listo · CPU".into()),
         };
         Ok(Diagnostics {
+            tablature: {
+                let runtime = tablature::validate_runtime(Path::new(&settings.tablature_path));
+                ToolStatus {
+                    name: "Tablaturas experimentales".into(),
+                    path: settings.tablature_path.clone(),
+                    available: runtime.is_ok(),
+                    detail: runtime
+                        .err()
+                        .map(|e| e.to_string())
+                        .unwrap_or_else(|| "Motor CPU local listo".into()),
+                }
+            },
             tools,
             model,
             separation,

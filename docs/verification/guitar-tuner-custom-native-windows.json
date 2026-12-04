@@ -1,0 +1,240 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "Simple desktop layout has readable controls and concise empty state",
+      "detail": {
+        "base": 16,
+        "controls": [
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "text": 176
+      }
+    },
+    {
+      "name": "Real Tauri bootstrap and local dependencies",
+      "detail": [
+        "FFmpeg",
+        "FFprobe",
+        "Whisper",
+        "yt-dlp",
+        "Deno"
+      ]
+    },
+    {
+      "name": "Known Whisper model is checksum verified before import"
+    },
+    {
+      "name": "Native import, FFmpeg and Rust chord analysis",
+      "detail": [
+        "C",
+        "Am",
+        "F",
+        "G"
+      ]
+    },
+    {
+      "name": "Local audio playback, seeking and synchronized chord"
+    },
+    {
+      "name": "Edits save and reopen without overwriting original analysis"
+    },
+    {
+      "name": "Real native export"
+    },
+    {
+      "name": "Missing model preserves chords and corrections"
+    },
+    {
+      "name": "Reference format: blue chords exactly above monospace words",
+      "detail": {
+        "dx": 0,
+        "above": true,
+        "color": "rgb(22, 73, 223)",
+        "font": "\"IBM Plex Mono\", monospace"
+      }
+    },
+    {
+      "name": "Complete lyric phrases retain multiple chord changes on one row",
+      "detail": [
+        "Yo no sé que sucedió,",
+        "Pero me voy,"
+      ]
+    },
+    {
+      "name": "Large adjustable chord sheet, compact player and optional sequence",
+      "detail": {
+        "viewport": 960,
+        "sheet": 493.6000061035156,
+        "player": 96
+      }
+    },
+    {
+      "name": "Readable compact desktop layout at 1024 × 768",
+      "detail": {
+        "viewport": 1024,
+        "scroll": 1024,
+        "sheet": 307.6000061035156
+      }
+    },
+    {
+      "name": "Manual word position persists and exports above lyrics"
+    },
+    {
+      "name": "Fragmented transcription shows four chords over one full phrase and exports identically",
+      "detail": {
+        "rows": 1,
+        "text": "California en tu piel",
+        "chords": [
+          "Em",
+          "F",
+          "Fm",
+          "C"
+        ],
+        "wordSpread": 0,
+        "chordSpread": 0
+      }
+    },
+    {
+      "name": "Reading view, sequence and TXT remove redundant chords while keeping later returns and raw edits",
+      "detail": [
+        "Em",
+        "F",
+        "Fm",
+        "C"
+      ]
+    },
+    {
+      "name": "A single Fm cue persists across phrases and 1486 ms of uncertainty; playback, following, sequence and TXT keep the original timing",
+      "detail": {
+        "labels": [
+          "G",
+          "F",
+          "Fm",
+          "C"
+        ],
+        "unknown": [
+          7322,
+          8808
+        ],
+        "rawIntervals": 8
+      }
+    },
+    {
+      "name": "Hovering a lyric chord reveals its local guitar diagram without moving the lyric or seeking; the pointer can enter the card"
+    },
+    {
+      "name": "One high-contrast current chord follows vertically; wheel/keyboard pause and Seguir resumes inside the sheet",
+      "detail": {
+        "count": 1,
+        "label": "F",
+        "row": "15",
+        "top": 1178.4000244140625,
+        "left": 0,
+        "color": "rgb(255, 255, 255)",
+        "background": "rgb(36, 91, 181)",
+        "weight": "600",
+        "pageY": 0
+      }
+    },
+    {
+      "name": "A diagram stays within a compact window outside the scrolling sheet and closes when its chord scrolls out of view"
+    },
+    {
+      "name": "Long rows follow horizontally, backwards seek returns, reduced motion and real audio playback drive the current chord",
+      "detail": {
+        "left": 3842.39990234375,
+        "top": 0,
+        "pageWidth": 1024,
+        "viewport": 1024
+      }
+    },
+    {
+      "name": "A long lyric phrase stays together and scrolls inside the sheet at 1024 × 768",
+      "detail": {
+        "rows": 1,
+        "words": 35,
+        "spread": 0,
+        "sheetWidth": 776,
+        "sheetScroll": 4124,
+        "viewport": 1024,
+        "pageWidth": 1024
+      }
+    },
+    {
+      "name": "Actual local Spanish Whisper transcription with word timestamps",
+      "detail": {
+        "segments": 3,
+        "words": 23
+      }
+    },
+    {
+      "name": "UI and native IPC prevent deleting the song while its analysis is running"
+    },
+    {
+      "name": "Native UI cancels a running Whisper process and preserves saved analysis"
+    },
+    {
+      "name": "Settings enables actual offline separation with vocal Whisper input and accompaniment/bass chords",
+      "detail": {
+        "cache_hit": false,
+        "cache_key": "309ca730c8c00ea03388126ae6eaaa3b1e90909b1bf941adbcb2e9d06b1603ab",
+        "chord_input": "other+bass",
+        "enabled": true,
+        "engine": "htdemucs-4.1.0-cpu-v2",
+        "lyric_input": "vocals",
+        "model_sha256": "d9fa14133cfcc034a6758923bb3a8ca9f8dfd0b582134643bbf83f72c17576dd",
+        "offline": true,
+        "peak_memory_bytes": 1267007488,
+        "report_sha256": "96e2f705d50d3f44a4c5acdcc71c95b554bb29d33d6cb8d118c56dacc873f3a7",
+        "runtime_sha256": "19dc8ca01c29665bca9b0f3db0f544ba6858865a6e6c4faef4c93474829774c9",
+        "separation_seconds": 6.234,
+        "source_sha256": "fbbc1d00623be470f7bc0492bd07fcc1b02d4b7c23e32b654541a4206bbe8977",
+        "used": true,
+        "worker_sha256": "407a455d18bd0b3826af16584ab095e92529876064bb34d30adcd650f598c69f"
+      }
+    },
+    {
+      "name": "Native reanalysis reuses locally validated stems"
+    },
+    {
+      "name": "Native cancellation stops separation and preserves saved analysis and corrections"
+    },
+    {
+      "name": "Delete confirmation names the song, warns about unsaved edits, traps focus and cancels without losing changes"
+    },
+    {
+      "name": "A rejected stale deletion preserves the local source, open editor and unsaved chord"
+    },
+    {
+      "name": "Deleting during playback removes the catalog, revisions and managed audio across reload while preserving the original and another song"
+    },
+    {
+      "name": "Native deletion rejects a linked song folder and preserves external targets of nested links"
+    },
+    {
+      "name": "An unanalysed song can be deleted; removing the last song restores the empty library and keyboard focus"
+    },
+    {
+      "name": "Bundled UI has no external requests or page errors"
+    },
+    {
+      "name": "Native window has no horizontal page overflow",
+      "detail": {
+        "viewport": 1440,
+        "scroll": 1440,
+        "body": 1440
+      }
+    }
+  ],
+  "errors": [],
+  "external": [],
+  "dataDir": "D:\\mis-acordes\\.local\\native-verification-1796268550480",
+  "output": "D:\\mis-acordes\\test-results\\native-1796268550480",
+  "platform": "win32",
+  "nativeDialogs": "File/save OS dialogs not automated; native IPC paths exercised"
+}

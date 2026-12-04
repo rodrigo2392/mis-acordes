@@ -249,6 +249,137 @@
 .current-chord:hover:not(:disabled) {
   background: #edf3fc;
 }
+.instrument-select {
+  flex-shrink: 0;
+  color: var(--ink, #26303d);
+  background: white;
+  border: 1px solid #c6cdd6;
+  border-radius: 4px;
+  padding: 7px 25px 7px 9px;
+  font: inherit;
+  font-size: 14px;
+  min-height: 36px;
+}
+.chord-bank-dialog > .instrument-select {
+  align-self: flex-start;
+  margin-top: 12px;
+}
+.piano-diagram {
+  display: block;
+  width: 280px;
+  max-width: 100%;
+  height: auto;
+  flex-shrink: 0;
+  font-family: "IBM Plex Mono", monospace;
+}
+.piano-key {
+  stroke: #7e8998;
+  stroke-width: 0.8;
+}
+.piano-key.white {
+  fill: #fff;
+}
+.piano-key.black {
+  fill: #26303d;
+  stroke: #18212d;
+}
+.piano-key[data-active="true"] {
+  fill: #245bb5;
+  stroke: #174487;
+}
+.piano-key-dot {
+  fill: #fff;
+}
+.piano-note-names {
+  fill: #26303d;
+  font-size: 13px;
+  font-weight: 600;
+}
+.piano-current-guide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 6px 16px;
+  margin-bottom: 9px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  flex-shrink: 0;
+  min-height: 96px;
+}
+.piano-current-guide > .piano-diagram {
+  width: 220px;
+}
+.player-card.has-piano { grid-template-columns: 78px minmax(240px, 30%) minmax(0, 1fr); }
+.has-piano .piano-current-guide { margin: 0; padding: 6px; min-height: 96px; height: 100%; border: 0; border-right: 1px solid var(--line); border-radius: 0; gap: 8px; justify-content: space-evenly; }
+.has-piano .piano-diagram { width: 55%; }
+.has-piano .piano-hands { flex-direction: column; gap: 3px; min-width: 0; }
+.has-piano .piano-hands span { font-size: 11px; }
+.has-piano .piano-hands strong { font-size: 13px; overflow-wrap: anywhere; }
+.has-piano .piano-hands small { display: none; }
+.piano-hands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 22px;
+  line-height: 1.5;
+}
+.piano-hands p {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.piano-hands span,
+.piano-hands small {
+  color: #5b6777;
+  font-size: 13px;
+}
+.piano-hands strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+.piano-waiting {
+  color: #667085;
+  font-size: 14px;
+}
+.piano-preview {
+  width: 280px;
+}
+.song-diagram-button > .piano-diagram {
+  width: 180px;
+}
+.chord-bank-dialog[data-instrument="piano"] .chord-bank-results {
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+.chord-bank-dialog[data-instrument="piano"] .chord-bank-item {
+  height: auto;
+  min-height: 85px;
+  padding: 8px;
+}
+.chord-bank-detail > .piano-diagram {
+  margin: 12px 0;
+}
+.chord-bank-detail .piano-hands {
+  flex-direction: column;
+  align-self: stretch;
+  text-align: center;
+}
+@media (max-width: 780px) {
+  .piano-current-guide {
+    gap: 12px;
+    padding: 6px 9px;
+  }
+  .piano-hands {
+    gap: 6px 12px;
+  }
+}
+@media (max-height: 800px) {
+  .song-heading { margin-bottom: 8px; }
+  .song-workspace > .notice:not([open]) { padding-block: 7px; margin-bottom: 8px; }
+  .player-card { margin-bottom: 8px; }
+  .transpose-bar { padding-block: 5px; }
+  .practice-tools > summary { padding-block: 5px; }
+  .song-chord-diagrams { margin-bottom: 2px; }
+}
 @media (max-width: 780px) {
   .chord-bank-dialog {
     width: calc(100vw - 24px);

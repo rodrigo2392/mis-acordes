@@ -23,6 +23,7 @@ impl Store {
             CREATE TABLE IF NOT EXISTS songs(id TEXT PRIMARY KEY, document TEXT NOT NULL);
             CREATE TABLE IF NOT EXISTS revisions(song_id TEXT NOT NULL, revision INTEGER NOT NULL, document TEXT NOT NULL, PRIMARY KEY(song_id,revision));
             CREATE TABLE IF NOT EXISTS preferences(key TEXT PRIMARY KEY, value TEXT NOT NULL);
+            CREATE TABLE IF NOT EXISTS tablature_revisions(song_id TEXT NOT NULL, revision INTEGER NOT NULL, document TEXT NOT NULL, PRIMARY KEY(song_id,revision), FOREIGN KEY(song_id) REFERENCES songs(id) ON DELETE CASCADE);
             UPDATE preferences SET value='false' WHERE key='job_active';")?;
         Ok(Self {
             root: root.to_owned(),
@@ -85,6 +86,8 @@ impl Store {
             analysis: serde_json::json!({}),
             practice: PracticeSettings::default(),
             practice_revision: 0,
+            tablature: None,
+            tablature_revision: 0,
         };
         if let Some(prepared) = prepared {
             std::fs::rename(prepared, self.song_dir(&song.id)?)?;
@@ -280,9 +283,92 @@ impl Store {
         })
     }
 
+    fn update_tablature(
+        &self,
+        id: &str,
+        expected: u64,
+        update: impl FnOnce(&mut SongDocument) -> Result<()>,
+    ) -> Result<SongDocument> {
+        self.song_dir(id)?;
+        let mut conn = self.connection()?;
+        let tx = conn.transaction()?;
+        let old: String =
+            tx.query_row("SELECT document FROM songs WHERE id=?1", [id], |r| r.get(0))?;
+        let mut song: SongDocument = serde_json::from_str(&old)?;
+        anyhow::ensure!(
+            song.tablature_revision == expected,
+            "La tablatura cambió. Vuelve a abrirla antes de guardar."
+        );
+        tx.execute(
+            "INSERT OR IGNORE INTO tablature_revisions(song_id,revision,document) VALUES(?1,?2,?3)",
+            params![
+                id,
+                song.tablature_revision,
+                serde_json::to_string(&song.tablature)?
+            ],
+        )?;
+        update(&mut song)?;
+        if let Some(doc) = &song.tablature {
+            crate::tablature::validate(&doc.original, song.duration_ms)?;
+            crate::tablature::validate(doc.effective(), song.duration_ms)?;
+        }
+        song.tablature_revision = song
+            .tablature_revision
+            .checked_add(1)
+            .context("Hay demasiadas revisiones de tablatura.")?;
+        tx.execute(
+            "UPDATE songs SET document=?1 WHERE id=?2",
+            params![serde_json::to_string(&song)?, id],
+        )?;
+        tx.commit()?;
+        Ok(song)
+    }
+
+    pub fn save_tablature_analysis(
+        &self,
+        id: &str,
+        expected: u64,
+        mut doc: crate::tablature::TabDocument,
+    ) -> Result<SongDocument> {
+        self.update_tablature(id, expected, |song| {
+            anyhow::ensure!(
+                doc.source_sha256.len() == 64
+                    && doc.source_sha256.bytes().all(|b| b.is_ascii_hexdigit()),
+                "La fuente de la tablatura no es válida."
+            );
+            if let Some(previous) = &song.tablature {
+                if previous.source_sha256 == doc.source_sha256 {
+                    doc.edits = previous.edits.clone();
+                }
+            }
+            song.tablature = Some(doc);
+            Ok(())
+        })
+    }
+    pub fn save_tablature_edits(
+        &self,
+        id: &str,
+        expected: u64,
+        edits: crate::tablature::TabContent,
+    ) -> Result<SongDocument> {
+        self.update_tablature(id, expected, |song| {
+            crate::tablature::validate(&edits, song.duration_ms)?;
+            song.tablature
+                .as_mut()
+                .context("Genera primero una tablatura.")?
+                .edits = Some(edits);
+            Ok(())
+        })
+    }
+
     pub fn save_analysis(&self, id: &str, result: AnalysisResult) -> Result<SongDocument> {
         validate_segments(result.duration_ms, &result.lyrics, &result.chords)?;
         self.update(id, None, |song| {
+            let source_changed = song.analysis.get("source_sha256").and_then(|v|v.as_str()).zip(result.analysis.get("source_sha256").and_then(|v|v.as_str())).is_some_and(|(a,b)|a!=b);
+            if song.tablature.is_some() && (song.duration_ms != result.duration_ms || source_changed) {
+                song.tablature = None;
+                song.tablature_revision = song.tablature_revision.checked_add(1).context("Hay demasiadas revisiones de tablatura.")?;
+            }
             if let Some(video) = result.analysis.get("youtube")
                 .and_then(|value| crate::media::youtube_metadata(value, &song.source).ok()) {
                 if song.title == format!("YouTube · {}", video.id) {
@@ -366,7 +452,21 @@ impl Store {
     }
 
     pub fn export(&self, id: &str, format: &str, destination: &Path) -> Result<()> {
-        let song = self.load_song(id)?;
+        self.export_for_instrument(id, format, destination, false)
+    }
+
+    pub fn export_for_instrument(
+        &self,
+        id: &str,
+        format: &str,
+        destination: &Path,
+        piano: bool,
+    ) -> Result<()> {
+        let mut song = self.load_song(id)?;
+        // This is a display-only copy. JSON always preserves the saved project.
+        if piano && format != "json" {
+            song.practice.capo = 0;
+        }
         let bytes = match format {
             "json" => serde_json::to_vec_pretty(&song)?,
             "txt" => export_text(&crate::notation::display_song(&song)).into_bytes(),
