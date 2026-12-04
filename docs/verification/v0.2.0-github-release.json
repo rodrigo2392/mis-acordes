@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-03",
+  "version": "0.2.0",
+  "published": true,
+  "url": "https://github.com/rodrigo2392/mis-acordes/releases/tag/v0.2.0",
+  "publishedAt": "2026-12-04T02:35:53Z",
+  "sourceCommit": "07cd6fddeb283ce8d7765d84b26150cd3e74e73e",
+  "workflowUrl": "https://github.com/rodrigo2392/mis-acordes/actions/runs/47249601907",
+  "workflowConclusion": "success",
+  "jobs": [
+    {
+      "id": 144761632630,
+      "name": "linux-x64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144761632882,
+      "name": "darwin-x64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144761632911,
+      "name": "darwin-arm64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144761633078,
+      "name": "win32-x64",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 144772235364,
+      "name": "Publish release",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "assets": [
+    {
+      "name": "mis-acordes-darwin-arm64.tar.gz",
+      "bytes": 455490999,
+      "sha256": "sha256:5f92869bcfdb9402641b1aa1fa0e5e20e874838ee28f63a1641bf14b0d197aaa",
+      "url": "https://github.com/rodrigo2392/mis-acordes/releases/download/v0.2.0/mis-acordes-darwin-arm64.tar.gz"
+    },
+    {
+      "name": "mis-acordes-darwin-x64.tar.gz",
+      "bytes": 456159563,
+      "sha256": "sha256:2d580859bcab334b54f8fa33e72e0a8fd1490827dba541ff85d2e94c1e2de005",
+      "url": "https://github.com/rodrigo2392/mis-acordes/releases/download/v0.2.0/mis-acordes-darwin-x64.tar.gz"
+    },
+    {
+      "name": "mis-acordes-linux-x64.tar.gz",
+      "bytes": 455549527,
+      "sha256": "sha256:99a9d3dcab3bbe25d40685ecd0714a80616c000e970f87c47b2cb2a6efbefeb0",
+      "url": "https://github.com/rodrigo2392/mis-acordes/releases/download/v0.2.0/mis-acordes-linux-x64.tar.gz"
+    },
+    {
+      "name": "mis-acordes-win32-x64.zip",
+      "bytes": 519945298,
+      "sha256": "sha256:656f8f494d97b7f00ba37152be974dfde52eb25c2f0b42e496ec05c79fb8505d",
+      "url": "https://github.com/rodrigo2392/mis-acordes/releases/download/v0.2.0/mis-acordes-win32-x64.zip"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 381,
+      "sha256": "sha256:20f0b2f6ef3d7acd1bb7d30a3f5240222dacf420806ec9ebfd9e87d6042d1f17",
+      "url": "https://github.com/rodrigo2392/mis-acordes/releases/download/v0.2.0/SHA256SUMS.txt"
+    }
+  ],
+  "checksumManifestMatchesAllArchives": true,
+  "checksumManifestSha256": "20f0b2f6ef3d7acd1bb7d30a3f5240222dacf420806ec9ebfd9e87d6042d1f17",
+  "frontendTests": 190,
+  "rustTests": 83,
+  "packagingTests": 17,
+  "nativeWindowsChecks": 109,
+  "publicArchivesVerifiedByCI": [
+    "win32-x64",
+    "linux-x64",
+    "darwin-arm64",
+    "darwin-x64"
+  ],
+  "verificationScope": "Each CI job built the same tag, tested the project, validated FFmpeg, extracted its public archive and performed an actual local Whisper transcription. GitHub upload digests match every entry in SHA256SUMS.txt. Windows interactive checks used the local canonical build of the same source.",
+  "privateLibraryUploaded": false
+}

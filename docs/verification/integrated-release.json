@@ -23,7 +23,7 @@
     "guitar-piano-instrument-selector",
     "direct-song-transposition-controls"
   ],
-  "githubPublished": false,
+  "githubPublished": true,
   "userLibraryModified": false,
   "previousReleaseSha256": "A3B1C1C98D86A549AC121720FF5FBEA0763E784E61CA271468F5554D78E3935B",
   "includes": [
@@ -176,5 +176,9 @@
   "tunerChecks": 19,
   "updateChecks": 8,
   "tablatureChecks": 12,
-  "publicArchiveVerification": "docs/verification/v0.2.0-public-windows.json"
+  "publicArchiveVerification": "docs/verification/v0.2.0-public-windows.json",
+  "githubReleaseUrl": "https://github.com/rodrigo2392/mis-acordes/releases/tag/v0.2.0",
+  "githubReleaseCommit": "07cd6fddeb283ce8d7765d84b26150cd3e74e73e",
+  "githubReleaseVerification": "docs/verification/v0.2.0-github-release.json",
+  "githubWorkflowUrl": "https://github.com/rodrigo2392/mis-acordes/actions/runs/47249601907"
 }
