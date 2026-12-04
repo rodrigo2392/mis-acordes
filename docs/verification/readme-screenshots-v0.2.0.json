@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-03",
+  "release": "v0.2.0",
+  "releaseSourceCommit": "07cd6fddeb283ce8d7765d84b26150cd3e74e73e",
+  "captureExecutableSha256": "30f7203da99c4ea632632c6e1b0c23314bad96ae484575ce5d949120157a7d2d",
+  "screenshots": [
+    {
+      "file": "docs/images/hoja-de-acordes.png",
+      "source": "test-results/practice-1796350111959/00-transposicion-directa.png",
+      "width": 1800,
+      "height": 1200,
+      "sha256": "98ca0be9dfe08ed63edddeacdb30cd07ba787712d8e838f5370fe30713542799",
+      "unmodifiedNativeScreenshot": true
+    },
+    {
+      "file": "docs/images/guia-de-piano.png",
+      "source": "test-results/piano-1796350087487/02-piano-song.png",
+      "width": 1800,
+      "height": 1200,
+      "sha256": "853d554cc3c026e0a1d7ab7b141267a2f1adfc7f632f6f4aca196efe56f1cf5d",
+      "unmodifiedNativeScreenshot": true
+    },
+    {
+      "file": "docs/images/afinador-de-guitarra.png",
+      "source": "test-results/tuner-1796350087497/02-tuned.png",
+      "width": 1800,
+      "height": 1200,
+      "sha256": "4bfcb27a0a8e15082c37e10e79205043127a319ca8190de386870440f3d814ba",
+      "unmodifiedNativeScreenshot": true
+    },
+    {
+      "file": "docs/images/mezclador-local.png",
+      "source": "test-results/practice-1796350111959/07-pistas.png",
+      "width": 1280,
+      "height": 900,
+      "sha256": "bec7477ef9b59c7d67b341062e2ef4650190cf2b9f80e560dd0add1c5acee772",
+      "unmodifiedNativeScreenshot": true
+    },
+    {
+      "file": "docs/images/banco-de-guitarra.png",
+      "source": "test-results/chord-bank-1796350087511/02-fm.png",
+      "width": 1800,
+      "height": 1200,
+      "sha256": "04a1659fcdb5133715fa0accf3f9b80591fb791716e17922320c2e7065dc981f",
+      "unmodifiedNativeScreenshot": true
+    },
+    {
+      "file": "docs/images/tablaturas.png",
+      "source": "test-results/tablature-1796350142612/tablature.png",
+      "width": 1024,
+      "height": 768,
+      "sha256": "70113b4166258a0084ea20f4250637676b207a22362f0f35483ffd959241ac40",
+      "unmodifiedNativeScreenshot": true
+    }
+  ],
+  "visuallyReviewed": true,
+  "allVisibleBeforeDownloads": true,
+  "privateLibraryUsed": false,
+  "generatedOrRetouchedImages": false
+}

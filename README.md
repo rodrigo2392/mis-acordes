@@ -4,25 +4,43 @@ Aplicación de escritorio de código abierto para sacar letra y acordes de una c
 
 ## Capturas
 
-Capturas reales de Windows con una canción de ejemplo.
+Capturas reales de **Mis Acordes v0.2.0 en Windows**, con ejemplos de práctica.
 
-**Letra y acordes sincronizados**
+**Letra, acordes y transposición**
 
-La hoja mantiene los acordes encima de las palabras y destaca el que toca.
+La hoja mantiene los acordes encima de las palabras, destaca el actual y permite subir o bajar todos los acordes por semitonos.
 
-![Letra y acordes sincronizados en Mis Acordes](https://raw.githubusercontent.com/rodrigo2392/mis-acordes/main/docs/images/hoja-de-acordes.png)
+![Hoja de acordes con transposición de dos semitonos en Mis Acordes v0.2.0](https://raw.githubusercontent.com/rodrigo2392/mis-acordes/main/docs/images/hoja-de-acordes.png?v=0.2.0)
+
+**Piano con notas para ambas manos**
+
+El selector de instrumento muestra las teclas del acorde actual y los nombres de las notas para la mano izquierda y la derecha.
+
+![Guía de piano mostrando Fa menor y las notas para ambas manos](https://raw.githubusercontent.com/rodrigo2392/mis-acordes/main/docs/images/guia-de-piano.png?v=0.2.0)
+
+**Afinador de guitarra**
+
+Selecciona el micrófono y la nota de cada cuerda; la aguja indica si debes subir o bajar la afinación.
+
+![Afinador de guitarra con la quinta cuerda en La y selector de micrófono](https://raw.githubusercontent.com/rodrigo2392/mis-acordes/main/docs/images/afinador-de-guitarra.png?v=0.2.0)
 
 **Mezclador local de cuatro pistas**
 
 Controla voz, bajo, batería y otros instrumentos; requiere el separador local opcional.
 
-![Mezclador local de cuatro pistas](https://raw.githubusercontent.com/rodrigo2392/mis-acordes/main/docs/images/mezclador-local.png)
+![Mezclador local de voz, bajo, batería y otros instrumentos en Mis Acordes v0.2.0](https://raw.githubusercontent.com/rodrigo2392/mis-acordes/main/docs/images/mezclador-local.png?v=0.2.0)
 
 **Banco de acordes de guitarra**
 
 Muestra posiciones, dedos y cejillas de los acordes.
 
-![Banco de acordes de guitarra con el diagrama de Fa menor](https://raw.githubusercontent.com/rodrigo2392/mis-acordes/main/docs/images/banco-de-guitarra.png)
+![Banco de acordes de guitarra con el diagrama de Fa menor y posiciones alternativas](https://raw.githubusercontent.com/rodrigo2392/mis-acordes/main/docs/images/banco-de-guitarra.png?v=0.2.0)
+
+**Tablaturas · experimental**
+
+Consulta las notas y la digitación de un solo, corrige el resultado y exporta la tablatura. La generación automática requiere el motor local opcional.
+
+![Tablatura de guitarra con tiempos, cuerdas y trastes en Mis Acordes v0.2.0](https://raw.githubusercontent.com/rodrigo2392/mis-acordes/main/docs/images/tablaturas.png?v=0.2.0)
 
 ## Descargar
 
